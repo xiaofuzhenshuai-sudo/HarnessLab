@@ -1,0 +1,13 @@
+name: harnesslab
+services:
+  runner:
+    image: harnesslab-runner:local
+    build:
+      context: ./runner-python
+      target: runner
+    profiles: [build]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
