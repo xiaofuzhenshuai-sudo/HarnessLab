@@ -115,5 +115,5 @@ export async function runRuntime(req:RuntimeRequest,hooks:RuntimeHooks,external:
     if(external.aborted)throw new RuntimeError('CANCELLED')
     if(timeout.aborted)throw new RuntimeError('BUDGET_EXCEEDED')
     throw error
-  }
+  }finally{hooks.usage?.({...usage})}
 }

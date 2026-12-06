@@ -24,6 +24,7 @@ export interface RuntimeRequest {
 export interface RuntimeHooks {
   invoke(call:Call,signal:AbortSignal):Promise<unknown>
   event(type:string,payload:Record<string,unknown>):void
+  usage?(totals:RuntimeUsage):void
   checkpoint?(messages:Message[],usage:RuntimeUsage):void|Promise<void>
   intent?(messages:Message[],usage:RuntimeUsage):void|Promise<void>
 }

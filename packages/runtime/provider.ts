@@ -49,7 +49,11 @@ export async function requestModel(req:RuntimeRequest,hooks:RuntimeHooks,history
     let status:number|undefined, retryAfter:string|undefined
     let answer:AssistantMessage
     const started=performance.now()
-    if(req.provider==='offline'){
+    const injectTimeout=req.provider==='offline' && process.env.HARNESS_TEST_MODE==='1' && process.env.HARNESS_TEST_MODEL_TIMEOUT_ONCE==='1' && usage.turns===1
+    if(injectTimeout){
+      hooks.event('fault.injected',{kind:'model_timeout',turn:usage.turns,mode:'offline'})
+      answer=fauxAssistantMessage([],{stopReason:'error',errorMessage:'synthetic model timeout'})
+    }else if(req.provider==='offline'){
       const lastUser=history.findLastIndex(m=>m.role==='user')
       const index=history.slice(lastUser+1).filter(m=>m.role==='assistant').length
       const step=typeof req.script==='function'?req.script(history,index):req.script?.[index]
@@ -63,7 +67,6 @@ export async function requestModel(req:RuntimeRequest,hooks:RuntimeHooks,history
         onResponse:response=>{status=response.status;retryAfter=response.headers['retry-after']}
       }).result()
     }
-    signal.throwIfAborted()
     const actual=req.provider==='deepseek'&&answer.usage.totalTokens>0
     if(actual){
       usage.input+=answer.usage.input;usage.output+=answer.usage.output
@@ -76,6 +79,8 @@ export async function requestModel(req:RuntimeRequest,hooks:RuntimeHooks,history
     hooks.event('model.response',{turn:usage.turns,durationMs:Math.round(performance.now()-started),reason:answer.stopReason,error:problem,
       usage:actual?{input,output,cacheRead,cacheWrite}:null,estimate:actual?null:{input:after,output:estimate(answer.content)},
       text:answer.content.filter(b=>b.type==='text').map(b=>b.text).join('').slice(0,4096)})
+    hooks.usage?.({...usage})
+    signal.throwIfAborted()
     if(!problem){
       if(usage.input+usage.cacheRead+usage.cacheWrite+usage.estimatedInput>limits.maxInputTokens||usage.output+usage.estimatedOutput>limits.maxOutputTokens||answer.stopReason==='length')throw new RuntimeError('BUDGET_EXCEEDED')
       if(!answer.content.length || !['stop','toolUse'].includes(answer.stopReason))throw new RuntimeError('MODEL_INVALID_RESPONSE')
