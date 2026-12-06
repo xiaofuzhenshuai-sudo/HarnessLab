@@ -1,0 +1,2 @@
+FROM harnesslab-runner:local
+ENTRYPOINT ["python","-c","import time; time.sleep(60)"]

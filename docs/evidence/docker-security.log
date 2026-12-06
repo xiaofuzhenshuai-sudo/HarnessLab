@@ -1,0 +1,3 @@
+{"readonly_input": true, "only_loopback": true, "uid": 65534, "result": "checked"}
+cancel propagates through runner and removes live container
+32s timeout removes live container

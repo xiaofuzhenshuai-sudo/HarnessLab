@@ -1,0 +1,6 @@
+* text=auto eol=lf
+benchmarks/fixtures/** -text
+*.docx binary
+*.xlsx binary
+*.png binary
+

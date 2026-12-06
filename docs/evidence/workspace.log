@@ -1,0 +1,50 @@
+clean_sales [
+  {
+    name: 'cleaned.csv',
+    size: 129,
+    sha256: 'b6f4fe63e220cbb44180a234b447a612dafa943c53033019b8b5b7ee336000b6'
+  }
+]
+summarize_sales [
+  {
+    name: 'summary.json',
+    size: 229,
+    sha256: '3fa07e8d3a529075acec780950d5b6b7b97460a40b1cc559840f1f7982e030b7'
+  }
+]
+write_sales_report [
+  {
+    name: 'report.docx',
+    size: 37045,
+    sha256: 'dcef9b6f1c69e8b955c485539dde431f5658dad280fb9337b75c2797bff32cbf'
+  }
+]
+merge_items [
+  {
+    name: 'action_items.json',
+    size: 1108,
+    sha256: '20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6'
+  }
+]
+write_review [
+  {
+    name: 'report.md',
+    size: 350,
+    sha256: 'f3fe8c26b2c6cc97d3a4d81d328c8f8369f473bf34996882019c2367a27e88eb'
+  }
+]
+assemble_manifest [
+  {
+    name: 'manifest.json',
+    size: 1081,
+    sha256: 'e4b7cbf31bd26927888b521d8249119404d36656c1d01fb2c735f35f1abca679'
+  }
+]
+write_overview [
+  {
+    name: 'overview.md',
+    size: 142,
+    sha256: '2768e7d3ce942ab357291cf1be0f36ebd54bb9d88054729c8c1bffc8f75ba400'
+  }
+]
+{"id":"combined-basic","workspace":"hl-workspace-4D6oAq","checks":30,"passed":true,"errors":[]}

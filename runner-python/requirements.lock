@@ -1,0 +1,6 @@
+openpyxl==3.1.5
+python-docx==1.2.0
+et_xmlfile==2.0.0
+lxml==6.2.1
+typing_extensions==4.16.0
+defusedxml==0.7.1

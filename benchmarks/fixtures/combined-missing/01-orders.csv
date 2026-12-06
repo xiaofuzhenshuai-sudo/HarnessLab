@@ -1,0 +1,4 @@
+order_id,date,region,amount,status
+ORD-101,2025-01-08,,100.00,paid
+ORD-102,2025/01/16,华北,49.995,paid
+ORD-103,2025-01-25,华南,20.00,cancelled

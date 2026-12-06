@@ -1,0 +1,31 @@
+name: HarnessLab offline verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODEL_PROVIDER: offline
+      RUNNER_IMAGE: harnesslab-runner:local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: node scripts/verify/fixtures.mjs
+      - run: npm run build
+      - run: docker build --target runner -t harnesslab-runner:local runner-python
+      - run: docker build --target test -t harnesslab-runner-tests:local runner-python
+      - run: docker run --rm --network none --cap-drop ALL --read-only --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,noexec,size=32m --pids-limit 32 --memory 192m harnesslab-runner-tests:local
+      - run: node scripts/smoke/mcp-spike.mjs
+      - run: npx tsx scripts/smoke/docker-security.ts
+      - run: npx tsx scripts/smoke/linux-permissions.ts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+

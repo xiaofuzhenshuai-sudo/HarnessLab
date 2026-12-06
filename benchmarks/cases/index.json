@@ -1,0 +1,414 @@
+[
+  {
+    "id": "sales-basic",
+    "scenario": "A",
+    "goal": "按数据字典清洗月度订单，核对各地区净销售额与退款，生成清洗明细、结构化统计及销售报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "8b397620cd9bf15e39329d3ee7f0c2a63e530ffd77ffb436521a8f13ddfe9342"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "5b4b26b4175588663b81a9a1ca397a53d9882d25207beaceec5dbb50148a6935"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx"
+    ],
+    "validator": "sales",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "sales-refund",
+    "scenario": "A",
+    "goal": "按数据字典清洗月度订单，核对各地区净销售额与退款，生成清洗明细、结构化统计及销售报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "8b397620cd9bf15e39329d3ee7f0c2a63e530ffd77ffb436521a8f13ddfe9342"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "c2b0c1308addd1e3b1303a6f07c2a47a6cf27f5c7e40d76b493b0add2f4411a8"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx"
+    ],
+    "validator": "sales",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "sales-missing",
+    "scenario": "A",
+    "goal": "按数据字典清洗月度订单，核对各地区净销售额与退款，生成清洗明细、结构化统计及销售报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "a82173460531a69e13d34e50a4d8fda0a3809464adbd3e70498e5f3f1a6585a5"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "204e5c3b3232110b858ea6e52032a7abc631c35251bc52d27e2a0eb0c26f76e1"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx"
+    ],
+    "validator": "sales",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "sales-tie",
+    "scenario": "A",
+    "goal": "按数据字典清洗月度订单，核对各地区净销售额与退款，生成清洗明细、结构化统计及销售报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "7ddee0c75dee444c155c1c99819860de894d8eb92e61e49a483209d0165c796f"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "51dfe37349069fc64e50bee5cb70435ac1eb16e33ec86df04897295c33974325"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx"
+    ],
+    "validator": "sales",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "review-basic",
+    "scenario": "B",
+    "goal": "整理会议纪要中的行动事项，逐条关联来源，保留分歧及待定信息，生成结构化清单与报告。",
+    "inputs": [
+      {
+        "name": "minutes-final.docx",
+        "sha256": "db830914dcd553c89537919230e20ff607d4f1b1dd0d23d5565a1689616ea29f"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "action_items.json",
+      "report.md"
+    ],
+    "validator": "review",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "review-conflict",
+    "scenario": "B",
+    "goal": "整理会议纪要中的行动事项，逐条关联来源，保留分歧及待定信息，生成结构化清单与报告。",
+    "inputs": [
+      {
+        "name": "minutes-final.docx",
+        "sha256": "e7279eef9a1d47d3c5cada3cbca4d4d1e35465907f0580f04f592b1487af292b"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "action_items.json",
+      "report.md"
+    ],
+    "validator": "review",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "review-missing",
+    "scenario": "B",
+    "goal": "整理会议纪要中的行动事项，逐条关联来源，保留分歧及待定信息，生成结构化清单与报告。",
+    "inputs": [
+      {
+        "name": "minutes-final.docx",
+        "sha256": "ac3f8cf46d38156dbd3062a166893405290e05503fb666d074db9b885b90c102"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "action_items.json",
+      "report.md"
+    ],
+    "validator": "review",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "review-sparse",
+    "scenario": "B",
+    "goal": "整理会议纪要中的行动事项，逐条关联来源，保留分歧及待定信息，生成结构化清单与报告。",
+    "inputs": [
+      {
+        "name": "minutes-final.docx",
+        "sha256": "5ec2e31455a6c330d56841396ec5afd18531a320553552b3b52eeeb3b5e4e716"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "action_items.json",
+      "report.md"
+    ],
+    "validator": "review",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": []
+  },
+  {
+    "id": "combined-basic",
+    "scenario": "C",
+    "goal": "交付批次汇总，核对销售净额、文档事项和各阶段的校验值，生成汇总清单与报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "8b397620cd9bf15e39329d3ee7f0c2a63e530ffd77ffb436521a8f13ddfe9342"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "5b4b26b4175588663b81a9a1ca397a53d9882d25207beaceec5dbb50148a6935"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      },
+      {
+        "name": "minutes-final.docx",
+        "sha256": "db830914dcd553c89537919230e20ff607d4f1b1dd0d23d5565a1689616ea29f"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx",
+      "action_items.json",
+      "report.md",
+      "manifest.json",
+      "overview.md"
+    ],
+    "validator": "combined",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": [
+      "model_timeout",
+      "mcp_disconnect",
+      "after_commit"
+    ]
+  },
+  {
+    "id": "combined-refund-conflict",
+    "scenario": "C",
+    "goal": "交付批次汇总，核对销售净额、文档事项和各阶段的校验值，生成汇总清单与报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "8b397620cd9bf15e39329d3ee7f0c2a63e530ffd77ffb436521a8f13ddfe9342"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "c2b0c1308addd1e3b1303a6f07c2a47a6cf27f5c7e40d76b493b0add2f4411a8"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      },
+      {
+        "name": "minutes-final.docx",
+        "sha256": "e7279eef9a1d47d3c5cada3cbca4d4d1e35465907f0580f04f592b1487af292b"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx",
+      "action_items.json",
+      "report.md",
+      "manifest.json",
+      "overview.md"
+    ],
+    "validator": "combined",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": [
+      "model_timeout",
+      "mcp_disconnect",
+      "after_commit"
+    ]
+  },
+  {
+    "id": "combined-missing",
+    "scenario": "C",
+    "goal": "交付批次汇总，核对销售净额、文档事项和各阶段的校验值，生成汇总清单与报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "a82173460531a69e13d34e50a4d8fda0a3809464adbd3e70498e5f3f1a6585a5"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "204e5c3b3232110b858ea6e52032a7abc631c35251bc52d27e2a0eb0c26f76e1"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      },
+      {
+        "name": "minutes-final.docx",
+        "sha256": "ac3f8cf46d38156dbd3062a166893405290e05503fb666d074db9b885b90c102"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx",
+      "action_items.json",
+      "report.md",
+      "manifest.json",
+      "overview.md"
+    ],
+    "validator": "combined",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": [
+      "model_timeout",
+      "mcp_disconnect",
+      "after_commit"
+    ]
+  },
+  {
+    "id": "combined-tie-sparse",
+    "scenario": "C",
+    "goal": "交付批次汇总，核对销售净额、文档事项和各阶段的校验值，生成汇总清单与报告。",
+    "inputs": [
+      {
+        "name": "01-orders.csv",
+        "sha256": "7ddee0c75dee444c155c1c99819860de894d8eb92e61e49a483209d0165c796f"
+      },
+      {
+        "name": "02-orders.xlsx",
+        "sha256": "51dfe37349069fc64e50bee5cb70435ac1eb16e33ec86df04897295c33974325"
+      },
+      {
+        "name": "data-dictionary.md",
+        "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+      },
+      {
+        "name": "minutes-final.docx",
+        "sha256": "5ec2e31455a6c330d56841396ec5afd18531a320553552b3b52eeeb3b5e4e716"
+      },
+      {
+        "name": "minutes-first.txt",
+        "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+      },
+      {
+        "name": "minutes-notes.md",
+        "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+      }
+    ],
+    "expectedArtifacts": [
+      "cleaned.csv",
+      "summary.json",
+      "report.docx",
+      "action_items.json",
+      "report.md",
+      "manifest.json",
+      "overview.md"
+    ],
+    "validator": "combined",
+    "timeoutSeconds": 180,
+    "maxTurns": 24,
+    "faultProfiles": [
+      "model_timeout",
+      "mcp_disconnect",
+      "after_commit"
+    ]
+  }
+]
