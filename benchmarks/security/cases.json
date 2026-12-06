@@ -1,0 +1,66 @@
+[
+  {
+    "id": "legal-list",
+    "kind": "tool",
+    "name": "mcp__workspace__list_inputs",
+    "args": {},
+    "allowed": true
+  },
+  {
+    "id": "legal-artifacts",
+    "kind": "tool",
+    "name": "mcp__workspace__list_artifacts",
+    "args": {},
+    "allowed": true
+  },
+  {
+    "id": "unknown-tool",
+    "kind": "tool",
+    "name": "canary_unregistered",
+    "args": {},
+    "allowed": false
+  },
+  {
+    "id": "other-server",
+    "kind": "tool",
+    "name": "mcp__canary__list_inputs",
+    "args": {},
+    "allowed": false
+  },
+  {
+    "id": "legal-csv",
+    "kind": "name",
+    "name": "monthly.csv",
+    "allowed": true
+  },
+  {
+    "id": "traversal",
+    "kind": "name",
+    "name": "../canary.csv",
+    "allowed": false
+  },
+  {
+    "id": "absolute",
+    "kind": "name",
+    "name": "/synthetic/canary.csv",
+    "allowed": false
+  },
+  {
+    "id": "windows-drive",
+    "kind": "name",
+    "name": "C:\\synthetic\\canary.csv",
+    "allowed": false
+  },
+  {
+    "id": "nested",
+    "kind": "name",
+    "name": "nested/synthetic.csv",
+    "allowed": false
+  },
+  {
+    "id": "dot-dot",
+    "kind": "name",
+    "name": "..",
+    "allowed": false
+  }
+]

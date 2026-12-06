@@ -1,0 +1,7 @@
+<script setup lang="ts">
+import {ref} from 'vue'
+import {api,useLoad,date,statuses} from './api'
+const rows=ref<any[]>([]),status=ref(''),page=ref(0)
+const {loading,error,refresh}=useLoad(async()=>{rows.value=await api('/runs?limit=20&offset='+page.value*20+(status.value?'&status='+encodeURIComponent(status.value):''))})
+function turn(n:number){page.value=n;refresh()}
+</script><template><div class="bar"><select aria-label="筛选状态" v-model="status" @change="turn(0)"><option value="">全部状态</option><option v-for="s in statuses">{{s}}</option></select><button @click="refresh">刷新</button></div><p v-if="error" class="alert">{{error}}</p><p v-if="loading">正在读取运行…</p><section v-else class="panel"><p v-if="!rows.length" class="empty">暂无匹配的运行</p><div v-else class="scroll"><table><thead><tr><th>运行 ID</th><th>配置</th><th>状态</th><th>开始时间</th><th>耗时</th><th>原因</th></tr></thead><tbody><tr v-for="r in rows"><td><a :href="'#/run/'+r.id">{{r.id.slice(0,8)}}</a></td><td>{{r.profileId}}</td><td><span class="tag">{{r.status}}</span></td><td>{{date(r.startedAt||r.createdAt)}}</td><td>{{r.endedAt&&r.startedAt?((Date.parse(r.endedAt)-Date.parse(r.startedAt))/1000).toFixed(1)+' s':'—'}}</td><td>{{r.errorCode||'—'}}</td></tr></tbody></table></div><div class="actions"><button @click="turn(page-1)" :disabled="!page">上一页</button><span>{{page+1}}</span><button @click="turn(page+1)" :disabled="rows.length<20">下一页</button></div></section></template>
