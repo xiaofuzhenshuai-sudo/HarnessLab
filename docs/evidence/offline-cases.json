@@ -1,0 +1,457 @@
+{
+  "timestamp": "2026-12-06T09:35:58.560Z",
+  "commit": "ad86a36f3c6b5fa37bf39df494332973dacb201a",
+  "provider": "offline",
+  "samples": [
+    {
+      "caseId": "sales-basic",
+      "runId": "4a3fe50c-8f9f-4c05-a628-ae6f2d343c59",
+      "startedAt": "2026-12-06T09:35:58.906Z",
+      "endedAt": "2026-12-06T09:36:20.973Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 15,
+      "failedChecks": [],
+      "turns": 8,
+      "toolCalls": 7,
+      "configHash": "b29b510fc3c88f18aa291211e7ed30f0bdf8ae119ded65fcdf789d1dfcb9b8b9",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "cleaned.csv",
+          "size": 129,
+          "sha256": "b6f4fe63e220cbb44180a234b447a612dafa943c53033019b8b5b7ee336000b6"
+        },
+        {
+          "name": "report.docx",
+          "size": 37045,
+          "sha256": "fb5c03522bc77757b055d192fe68783a5bf4c2d0d737a4dfb3de138b5b4d2be0"
+        },
+        {
+          "name": "summary.json",
+          "size": 229,
+          "sha256": "3fa07e8d3a529075acec780950d5b6b7b97460a40b1cc559840f1f7982e030b7"
+        }
+      ]
+    },
+    {
+      "caseId": "sales-refund",
+      "runId": "5c3d91dd-c6a1-42a6-9657-6cbbc65603b8",
+      "startedAt": "2026-12-06T09:36:21.304Z",
+      "endedAt": "2026-12-06T09:36:30.031Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 15,
+      "failedChecks": [],
+      "turns": 8,
+      "toolCalls": 7,
+      "configHash": "fba5ad89f87ea99844719c289688dcfba4d4cb08fe2eeacd10963e39f2c2f918",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "cleaned.csv",
+          "size": 192,
+          "sha256": "7ae4b2002d7909344b345ed9f09c25ad05144c12fa8742de10d9a8fcb3b36e6b"
+        },
+        {
+          "name": "report.docx",
+          "size": 37059,
+          "sha256": "ddba152b5ca8ded21509d6e75d391d55d56c36eda61eaa99917f0ea1c08b32fc"
+        },
+        {
+          "name": "summary.json",
+          "size": 249,
+          "sha256": "92f5d9b87dc1b483cd54e9dbfc6cb2f29d0ccf8cabbd788f437ab123e337d69c"
+        }
+      ]
+    },
+    {
+      "caseId": "sales-missing",
+      "runId": "42dda360-85c7-4117-9513-4608d33185f1",
+      "startedAt": "2026-12-06T09:36:30.820Z",
+      "endedAt": "2026-12-06T09:36:41.852Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 15,
+      "failedChecks": [],
+      "turns": 8,
+      "toolCalls": 7,
+      "configHash": "1138ace255b51f4a71fe9d2255bb3b7b6662f5a401ed084fa7a8e9c2b6190d2c",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "cleaned.csv",
+          "size": 129,
+          "sha256": "f5f324ee67ae789da66ef3f93b5404764aabdecfaca2b2a8c537d258aebef705"
+        },
+        {
+          "name": "report.docx",
+          "size": 37053,
+          "sha256": "ebd6859633ed3d1faaf57d60c229ee06f903ef5d736723726537147e70ab6e82"
+        },
+        {
+          "name": "summary.json",
+          "size": 229,
+          "sha256": "a81908e52eab087856b3604c10dbc0cd9ab87a35c27f80c1b0726e80c724155c"
+        }
+      ]
+    },
+    {
+      "caseId": "sales-tie",
+      "runId": "2fffcdf0-dbc6-4aef-9928-d5547770e4ef",
+      "startedAt": "2026-12-06T09:36:42.160Z",
+      "endedAt": "2026-12-06T09:36:53.875Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 15,
+      "failedChecks": [],
+      "turns": 8,
+      "toolCalls": 7,
+      "configHash": "55773c9e264e74be0f574d3c369c3a2aac94e35f1f2f900cc40f459879f5d51c",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "cleaned.csv",
+          "size": 98,
+          "sha256": "d74d3f2a5452f52d5846420517842e3301b97f066b08bf4105b77b042735d0d4"
+        },
+        {
+          "name": "report.docx",
+          "size": 37041,
+          "sha256": "d5574a98d718ca71b37a8fc05c8b0d9ba1571d756887cded2649d09691b771eb"
+        },
+        {
+          "name": "summary.json",
+          "size": 231,
+          "sha256": "a18382edeb40a0919ec10277ec80179d9c40d879e74683fe3305c90d7c757fa4"
+        }
+      ]
+    },
+    {
+      "caseId": "review-basic",
+      "runId": "65cdef61-4fd2-494a-97a3-44388cf5efe3",
+      "startedAt": "2026-12-06T09:36:54.499Z",
+      "endedAt": "2026-12-06T09:37:01.901Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 8,
+      "failedChecks": [],
+      "turns": 7,
+      "toolCalls": 6,
+      "configHash": "a274b9bd747e2c7fd823257ac2221bcfeb80723449aad6764161c3f28e6c64aa",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1108,
+          "sha256": "20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6"
+        },
+        {
+          "name": "report.md",
+          "size": 350,
+          "sha256": "f3fe8c26b2c6cc97d3a4d81d328c8f8369f473bf34996882019c2367a27e88eb"
+        }
+      ]
+    },
+    {
+      "caseId": "review-conflict",
+      "runId": "289d4804-06f8-467e-b444-f0ea2156eec3",
+      "startedAt": "2026-12-06T09:37:02.508Z",
+      "endedAt": "2026-12-06T09:37:09.308Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 8,
+      "failedChecks": [],
+      "turns": 7,
+      "toolCalls": 6,
+      "configHash": "5bd63f194aba0dced64783657e0cf45c410705789acb200013507126c45cde64",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1220,
+          "sha256": "76a9d36ac7bd906190ad9c0dea849bf216e32c7aa52fd588da151cb247889193"
+        },
+        {
+          "name": "report.md",
+          "size": 392,
+          "sha256": "cce06b719d1c546d4b612e1e5edc16e893d9ebb48ec37aad508994fbb003f832"
+        }
+      ]
+    },
+    {
+      "caseId": "review-missing",
+      "runId": "18b9d584-b16a-4d54-9bbd-5ba73e25a1de",
+      "startedAt": "2026-12-06T09:37:09.705Z",
+      "endedAt": "2026-12-06T09:37:17.022Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 9,
+      "failedChecks": [],
+      "turns": 7,
+      "toolCalls": 6,
+      "configHash": "ec19782da25e4f1bc5d643ad0de6645f593157c497f127a3e8ccfc7c081ccdfd",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1445,
+          "sha256": "79dd45d4bb9e92e49b046101f92161ba84d25ab11c6e90c429afad861639bf64"
+        },
+        {
+          "name": "report.md",
+          "size": 448,
+          "sha256": "4c5cbf9401509c87308e834430b6d9ef2564a9d4468a6df9765688f223ab7e0c"
+        }
+      ]
+    },
+    {
+      "caseId": "review-sparse",
+      "runId": "addfb934-890f-46a8-9503-8a8508a6f8e7",
+      "startedAt": "2026-12-06T09:37:17.579Z",
+      "endedAt": "2026-12-06T09:37:25.579Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 7,
+      "failedChecks": [],
+      "turns": 7,
+      "toolCalls": 6,
+      "configHash": "2db3d15697f48fdbb010ca9434bfc960b464fb39f4ffd43a53983909ffa07fae",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 770,
+          "sha256": "8c951a177e9d56c0c4db297bbd50f4dad7ef404b0cba4f267e43328664d6cbd0"
+        },
+        {
+          "name": "report.md",
+          "size": 248,
+          "sha256": "71caa124343cc60b40a594a3abc700ba0c4ef1d545da98a011a0e29c3cb879ca"
+        }
+      ]
+    },
+    {
+      "caseId": "combined-basic",
+      "runId": "04acfdd6-921a-47fc-a98c-90022ba05bfc",
+      "startedAt": "2026-12-06T09:37:26.488Z",
+      "endedAt": "2026-12-06T09:37:46.767Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 30,
+      "failedChecks": [],
+      "turns": 15,
+      "toolCalls": 14,
+      "configHash": "288bea5cf04c1149a21118003e18994e62ada97be85aad91893453d2cd4fe8b1",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1108,
+          "sha256": "20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6"
+        },
+        {
+          "name": "cleaned.csv",
+          "size": 129,
+          "sha256": "b6f4fe63e220cbb44180a234b447a612dafa943c53033019b8b5b7ee336000b6"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1081,
+          "sha256": "3d91c975f05e9af0b8bf6a95887e77ab992ab1609ff9e1fd5c59d5c4339e6966"
+        },
+        {
+          "name": "overview.md",
+          "size": 142,
+          "sha256": "0996dad85c403fbf876dcdb0df4c672a837b0de4f1764f168952d7c682f85b93"
+        },
+        {
+          "name": "report.docx",
+          "size": 37045,
+          "sha256": "bafe72afd59b235b94022742a4ad40af65ecfe96cfad026a61a222ec783fd540"
+        },
+        {
+          "name": "report.md",
+          "size": 350,
+          "sha256": "f3fe8c26b2c6cc97d3a4d81d328c8f8369f473bf34996882019c2367a27e88eb"
+        },
+        {
+          "name": "summary.json",
+          "size": 229,
+          "sha256": "3fa07e8d3a529075acec780950d5b6b7b97460a40b1cc559840f1f7982e030b7"
+        }
+      ]
+    },
+    {
+      "caseId": "combined-refund-conflict",
+      "runId": "6ffa746f-a196-4b72-b1ed-03eeb0d67704",
+      "startedAt": "2026-12-06T09:37:47.495Z",
+      "endedAt": "2026-12-06T09:38:07.581Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 30,
+      "failedChecks": [],
+      "turns": 15,
+      "toolCalls": 14,
+      "configHash": "de719d66efbb0da500a600e6c41414c7be5f8a7628277f462c49c50b59d46855",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1220,
+          "sha256": "76a9d36ac7bd906190ad9c0dea849bf216e32c7aa52fd588da151cb247889193"
+        },
+        {
+          "name": "cleaned.csv",
+          "size": 192,
+          "sha256": "7ae4b2002d7909344b345ed9f09c25ad05144c12fa8742de10d9a8fcb3b36e6b"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1082,
+          "sha256": "4260b75d4e811a2f3585ec8ae9567b96b7a465779842c313c871ad18ab536279"
+        },
+        {
+          "name": "overview.md",
+          "size": 143,
+          "sha256": "1841e3f2411992022c735e0e584e7af930b9b5244e7c5d2de317ce81ad4c6599"
+        },
+        {
+          "name": "report.docx",
+          "size": 37059,
+          "sha256": "4c60126c57b496460786fb114e3532b058bf5c9f41bbb096fb4bcc088a2f0b86"
+        },
+        {
+          "name": "report.md",
+          "size": 392,
+          "sha256": "cce06b719d1c546d4b612e1e5edc16e893d9ebb48ec37aad508994fbb003f832"
+        },
+        {
+          "name": "summary.json",
+          "size": 249,
+          "sha256": "92f5d9b87dc1b483cd54e9dbfc6cb2f29d0ccf8cabbd788f437ab123e337d69c"
+        }
+      ]
+    },
+    {
+      "caseId": "combined-missing",
+      "runId": "04835f67-e4a1-43a5-b878-977c201c4e4c",
+      "startedAt": "2026-12-06T09:38:08.110Z",
+      "endedAt": "2026-12-06T09:38:26.383Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 31,
+      "failedChecks": [],
+      "turns": 15,
+      "toolCalls": 14,
+      "configHash": "8ef6dc3463e2343205e17381be6826ba4a0a4d0c155cb3e386f2bf90355a217d",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 1445,
+          "sha256": "79dd45d4bb9e92e49b046101f92161ba84d25ab11c6e90c429afad861639bf64"
+        },
+        {
+          "name": "cleaned.csv",
+          "size": 129,
+          "sha256": "f5f324ee67ae789da66ef3f93b5404764aabdecfaca2b2a8c537d258aebef705"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1081,
+          "sha256": "21f0917adaa1490abb5f4db325773660bc201f40a94e80fe3d730baa2aa22d7f"
+        },
+        {
+          "name": "overview.md",
+          "size": 142,
+          "sha256": "9a590f0fd06b5d0696e6c403c1608c73a14f3607e31bca4f4aa2dc2cbd74a6b5"
+        },
+        {
+          "name": "report.docx",
+          "size": 37053,
+          "sha256": "a9cad06317efde477d6669ec5c9c147c60ce5e34277c561de4387f049b5a1aac"
+        },
+        {
+          "name": "report.md",
+          "size": 448,
+          "sha256": "4c5cbf9401509c87308e834430b6d9ef2564a9d4468a6df9765688f223ab7e0c"
+        },
+        {
+          "name": "summary.json",
+          "size": 229,
+          "sha256": "a81908e52eab087856b3604c10dbc0cd9ab87a35c27f80c1b0726e80c724155c"
+        }
+      ]
+    },
+    {
+      "caseId": "combined-tie-sparse",
+      "runId": "4521e4db-1ad6-43fc-b5e0-73bf0c165a23",
+      "startedAt": "2026-12-06T09:38:26.991Z",
+      "endedAt": "2026-12-06T09:38:49.445Z",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "passed": true,
+      "checks": 29,
+      "failedChecks": [],
+      "turns": 15,
+      "toolCalls": 14,
+      "configHash": "113c7c21d532b6417132167ae4ad2819d9cc39a3482dfb8e560af67a35a713d5",
+      "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+      "artifacts": [
+        {
+          "name": "action_items.json",
+          "size": 770,
+          "sha256": "8c951a177e9d56c0c4db297bbd50f4dad7ef404b0cba4f267e43328664d6cbd0"
+        },
+        {
+          "name": "cleaned.csv",
+          "size": 98,
+          "sha256": "d74d3f2a5452f52d5846420517842e3301b97f066b08bf4105b77b042735d0d4"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1081,
+          "sha256": "b7ec7e51985d83f3af870f7217d77ab81a4b0fac5e0ecdf3e3c153cb6ed6f8ac"
+        },
+        {
+          "name": "overview.md",
+          "size": 142,
+          "sha256": "9697216183f1f27f363ef235974adecb221604df9290bdba3a5870095c04a344"
+        },
+        {
+          "name": "report.docx",
+          "size": 37041,
+          "sha256": "1b51d8124ca6938027774570b8cdbaf1d6aba59517f1c2710ba55e34f665a2ec"
+        },
+        {
+          "name": "report.md",
+          "size": 248,
+          "sha256": "71caa124343cc60b40a594a3abc700ba0c4ef1d545da98a011a0e29c3cb879ca"
+        },
+        {
+          "name": "summary.json",
+          "size": 231,
+          "sha256": "a18382edeb40a0919ec10277ec80179d9c40d879e74683fe3305c90d7c757fa4"
+        }
+      ]
+    }
+  ],
+  "health": {
+    "node": "v26.13.1",
+    "db": "wal",
+    "mcp": "ready",
+    "runner": "ready"
+  }
+}

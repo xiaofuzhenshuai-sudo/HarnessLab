@@ -1,0 +1,35 @@
+ad86a36f3c6b5fa37bf39df494332973dacb201a
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 332 packages in 16s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+12 distinct cases, 48 input SHA-256 matches
+
+> harnesslab@0.1.0 build
+> tsc --noEmit && npm run typecheck:web && vite build --config apps/web/vite.config.ts
+
+
+> harnesslab@0.1.0 typecheck:web
+> vue-tsc --noEmit -p apps/web/tsconfig.json
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.42 kB │ gzip:  0.32 kB
+dist/assets/index-CPnX1AuU.css   4.82 kB │ gzip:  1.82 kB
+dist/assets/index-CppHbaqx.js   95.85 kB │ gzip: 36.42 kB
+✓ built in 528ms
+
+> harnesslab@0.1.0 doctor
+> tsx scripts/doctor.ts
+
+Node v26.13.1 SQLite 3.54.1 wal
+MCP 5 tools e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44
+Runner sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24
+DeepSeek BLOCKED (key missing)

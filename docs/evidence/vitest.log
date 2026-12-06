@@ -1,0 +1,125 @@
+
+> harnesslab@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/xiaof/AppData/Local/Temp/harnesslab-acceptance-c2376b386eb844209c52ed0f0a50600a
+
+ ✓ tests/integration/experiment-evidence.test.ts > can independently recompute aggregates from each delivered experiment 4ms
+ ✓ tests/integration/experiment-evidence.test.ts > records selective activation, compaction, and a bounded repair in separate real samples 1ms
+ ✓ tests/integration/experiment-evidence.test.ts > preserves separation of reruns and reconciliation on a shared run ID 0ms
+ ✓ tests/integration/experiment-evidence.test.ts > quotes a conservative token cost by currency and keeps missing prices unknown 0ms
+ ✓ tests/integration/workspace.test.ts > discovers tools and links a JSON-RPC request to the model call ID 6ms
+ ✓ tests/integration/workspace.test.ts > rejects reconnect when the frozen schema hash differs 410ms
+ ✓ tests/integration/workspace.test.ts > rejects an unregistered command before transport 0ms
+ ✓ tests/integration/workspace.test.ts > rejects action arguments that add docker flags 0ms
+ ✓ tests/integration/workspace.test.ts > requires a parent-generated effect ID 1ms
+ ✓ tests/integration/workspace.test.ts > rejects paths outside run inputs 1ms
+ ✓ tests/integration/workspace.test.ts > Docker runner integration (requires prebuilt image) > pins execution to the inspected image and refuses identity drift 213ms
+ ✓ tests/integration/api.test.ts > checks Host, Origin, profile validation and missing resources 20ms
+ ✓ tests/integration/workspace.test.ts > Docker runner integration (requires prebuilt image) > runs read-only inspection and denies unknown input 1389ms
+ ✓ tests/integration/workspace.test.ts > Docker runner integration (requires prebuilt image) > commits an effect once and detects changed artifact bytes 1421ms
+ ✓ tests/integration/workspace.test.ts > Docker runner integration (requires prebuilt image) > rejects incomplete delivery using the independent container 1374ms
+ ✓ tests/integration/api.test.ts > locks profiles and inputs per run, binds approvals, downloads real artifacts and resumes SSE 7552ms
+ ✓ tests/security/private-provider.test.ts > keeps the provider credential out of real MCP children/API/trace and seals continuation state 4367ms
+ ✓ tests/integration/api.test.ts > deny prevents a pending write 4365ms
+ ✓ tests/recovery/runner-cleanup.test.ts > kills the MCP process during a write, reaps its orphan, preserves a sibling run 4594ms
+ ✓ tests/integration/provider.test.ts > serializes actual HTTP tool calls and pairs results; usage comes from SSE 49ms
+ ✓ tests/integration/provider.test.ts > sends thinking continuation only to provider and elides it from events 11ms
+ ✓ tests/integration/provider.test.ts > bounds retry attempts on HTTP 401 6ms
+ ✓ tests/integration/provider.test.ts > bounds retry attempts on HTTP 429 13ms
+ ✓ tests/integration/provider.test.ts > bounds retry attempts on HTTP 503 17ms
+ ✓ tests/integration/provider.test.ts > aborts an unresponsive real HTTP transport 1008ms
+ ✓ tests/integration/api.test.ts > expire prevents a pending write 4021ms
+ ✓ tests/integration/openapi.test.ts > covers registered core and experiment routes with bound parameters and unique operation ids 2ms
+ ✓ tests/integration/openapi.test.ts > describes strict approval decisions, task uploads, SSE cursors and pagination 19ms
+ ✓ tests/integration/openapi.test.ts > publishes the actual profile constraints and matches a real response to its schema 22ms
+ ✓ tests/integration/retention.test.ts > previews only eligible old unreferenced terminal runs without writes 148ms
+ ✓ tests/integration/retention.test.ts > writes redacted events and summary to an isolated export and preserves the original 71ms
+ ✓ tests/integration/retention.test.ts > purges only the run filesystem and dependent rows 66ms
+ ✓ tests/integration/retention.test.ts > recovers a committed DB purge after the process loses the workspace cleanup phase 70ms
+ ✓ tests/integration/retention.test.ts > stops on changed workspace identity after interruption 56ms
+ ✓ tests/integration/retention.test.ts > rejects an escaping junction before any metadata deletion 60ms
+ ✓ tests/integration/retention.test.ts > rejects malformed ids and uninitialized data roots without creating a database 63ms
+ ✓ tests/integration/runtime-fault.test.ts > accounts for a single injected timeout through the real retry path 212ms
+ ✓ tests/integration/runtime-fault.test.ts > ignores the timeout switch outside test mode 1ms
+ ✓ tests/integration/runtime-fault.test.ts > persists cumulative totals on model and tool budget exits 4ms
+ ✓ tests/integration/api.test.ts > cancel prevents a pending write 2376ms
+ ✓ tests/unit/skills.test.ts > loads all three shipped skill manifests and references 16ms
+ ✓ tests/unit/skills.test.ts > reveals instructions only after activation and avoids duplicate injection 4ms
+ ✓ tests/unit/skills.test.ts > reads frozen resources and detects changed content at rescan 4ms
+ ✓ tests/unit/skills.test.ts > keeps disabled skills out of the prompt and tool set 3ms
+ ✓ tests/unit/skills.test.ts > requires activation and an exact frozen resource name 3ms
+ ✓ tests/unit/skills.test.ts > rejects invalid frontmatter: wrong directory 3ms
+ ✓ tests/unit/skills.test.ts > rejects invalid frontmatter: duplicate key 3ms
+ ✓ tests/unit/skills.test.ts > rejects invalid frontmatter: custom tag 3ms
+ ✓ tests/unit/skills.test.ts > rejects invalid frontmatter: empty description 3ms
+ ✓ tests/unit/skills.test.ts > rejects invalid frontmatter: alias 3ms
+ ✓ tests/unit/skills.test.ts > rejects oversized files 6ms
+ ✓ tests/unit/skills.test.ts > rejects invalid UTF-8 resources 4ms
+ ✓ tests/unit/skills.test.ts > rejects junctions in skill references 7ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id ../a 1ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id C:\tmp.txt 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id /var/log/a 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id aux.csv 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id .env 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id a:b 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id x. 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id x.csv 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects unsafe id a/b 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > accepts valid name 01-orders.csv 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > accepts valid name 会议纪要.docx 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > accepts valid name data-dictionary.md 0ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects a junction targeting a sibling run 8ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects hardlinked input 5ms
+ ✓ tests/security/workspace.test.ts > workspace authority > rejects prototype property and undeclared action 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename ../x.csv 2ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename C:\notes.md 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename /tmp/report.md 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename other/report.json 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename .env 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename data.zip 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename NUL.txt 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename COM1.csv 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename data.xlsx:meta 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename report.md. 0ms
+ ✓ tests/security/policy.test.ts > rejects disallowed filename x..y.csv 0ms
+ ✓ tests/security/policy.test.ts > accepts input orders.csv 0ms
+ ✓ tests/security/policy.test.ts > accepts input 会议纪要.docx 1ms
+ ✓ tests/security/policy.test.ts > accepts input 01-orders.xlsx 0ms
+ ✓ tests/security/policy.test.ts > rejects junction traversal 3ms
+ ✓ tests/security/policy.test.ts > requires an enrolled tool even with caller allowlist 0ms
+ ✓ tests/security/policy.test.ts > checks declared file paths for known tools 0ms
+ ✓ tests/security/policy.test.ts > accepts same-origin loopback 0ms
+ ✓ tests/security/policy.test.ts > blocks untrusted Origin/Host 0ms
+ ✓ tests/security/policy.test.ts > blocks untrusted Origin/Host 0ms
+ ✓ tests/security/policy.test.ts > blocks untrusted Origin/Host 0ms
+ ✓ tests/security/policy.test.ts > redacts nested credentials and reasoning 1ms
+ ✓ tests/unit/eval-metrics.test.ts > experiment metrics > counts a started failure and excludes cancellation or a missing start 2ms
+ ✓ tests/unit/eval-metrics.test.ts > experiment metrics > uses null for undefined measurements 0ms
+ ✓ tests/unit/eval-metrics.test.ts > experiment metrics > interleaves arms while preserving each repeat 0ms
+ ✓ tests/unit/eval-metrics.test.ts > experiment metrics > escapes csv cell quotes and formula prefixes 0ms
+ ✓ tests/integration/runtime.test.ts > pi > uses the gateway and saves complete tool transactions 6ms
+ ✓ tests/integration/runtime.test.ts > pi > resumes original call id from persisted intent 3ms
+ ✓ tests/integration/runtime.test.ts > pi > enforces model turns before the second request 1ms
+ ✓ tests/integration/runtime.test.ts > pi > rejects oversized inputs before provider transport 0ms
+ ✓ tests/integration/runtime.test.ts > reference > uses the gateway and saves complete tool transactions 0ms
+ ✓ tests/integration/runtime.test.ts > reference > resumes original call id from persisted intent 0ms
+ ✓ tests/integration/runtime.test.ts > reference > enforces model turns before the second request 0ms
+ ✓ tests/integration/runtime.test.ts > reference > rejects oversized inputs before provider transport 1ms
+ ✓ tests/unit/context.test.ts > compacts entire transactions, retaining goal, active skills and latest result 3ms
+ ✓ tests/unit/context.test.ts > preserves incomplete transactions in memory 0ms
+ ✓ tests/unit/context.test.ts > full context retains all messages 0ms
+ ✓ tests/unit/context.test.ts > retains recent messages when below threshold 1ms
+ ✓ tests/unit/context.test.ts > estimates non-ASCII input by UTF-8 bytes 0ms
+ ✓ tests/unit/eval-policy.test.ts > checks every policy canary without executing either arm 4ms
+ ✓ tests/recovery/crash.test.ts > real process death and restart at after-intent 25932ms
+ ✓ tests/recovery/crash.test.ts > real process death and restart at after-effect 36058ms
+ ✓ tests/recovery/crash.test.ts > real process death and restart at after-checkpoint 37241ms
+ ✓ tests/recovery/crash.test.ts > real process death and restart at unknown-dispatch 10993ms
+
+ Test Files  17 passed (17)
+      Tests  112 passed (112)
+   Start at  17:41:22
+   Duration  110.47s (transform 399ms, setup 0ms, import 3.39s, tests 146.34s, environment 1ms)
+
