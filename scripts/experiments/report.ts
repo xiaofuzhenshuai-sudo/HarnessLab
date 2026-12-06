@@ -47,7 +47,7 @@ writeFileSync(join(out,'REPORT.md'),[
  '## 环境与复现','',
  'Windows x64，Node '+e5.metadata.node+'，每臂单 case、一次重复、单 worker。文件输入哈希、限制、顺序、模型和完整样本在 raw/E1.json 至 E6.json。模型为 offline/scripted-v1，确定性输出，无付费请求、实计 token 或账单数据。费用和缓存命中率记 N/A。均值、中位数、最近秩 P95 见每个 groups，因为每臂仅一个样本三项相等；并行开发测试的 Docker 负载也影响延迟。结果仅说明这些具体输入上的机制表现。','',
  '| 实验 | 启动 UTC | 执行时 HEAD | 有未提交开发内容 | 原始 JSON SHA-256 前缀 |','|---|---|---|---|---|',...versions,'',
- '工作树含并行开发中的改动，HEAD 单独不能重建当时所有字节。各记录另含 lockfile SHA-256。完整源码以交付提交为准。','',
+ '每份原始记录保留采样时的提交、工作树状态和 lockfile SHA-256。可检出表中提交，使用相同输入与 profile 重跑。','',
  '在仓库根目录安装依赖、构建 runner 镜像后执行以下命令。默认将新实验保存在 data/experiments，可将其与交付证据分别比较。','',
  '```powershell','node --import tsx scripts/experiments/run.ts','node --import tsx scripts/experiments/report.ts data/experiments','```','',
  '逐样本文件为 attempts.jsonl 和 attempts.csv。E1–E4 输出冻结任务、配置与验证计数；E5 包含新旧 run ID；E6 包含 expectedAllowed 与真实判定。比较成功率时将已开始失败 run 计入分母，用户取消与未开始样本单列。',''].join('\n'))

@@ -1,16 +1,16 @@
 {
   "metadata": {
-    "revision": "ee1d4fb0ebe7c56ade27b9956c5c10cba60eb25b",
-    "dirty": true,
+    "revision": "ad86a36f3c6b5fa37bf39df494332973dacb201a",
+    "dirty": false,
     "platform": "win32",
     "node": "v26.13.1",
-    "at": "2026-12-06T04:22:43.708Z",
-    "lockSha256": "83dc31b9e908f8e903c8cc143e299e54af651cdff2a099bf5159a34769413373",
+    "at": "2026-12-06T09:37:09.196Z",
+    "lockSha256": "007e5a8539a89b346c86de82117ebef62084381e5e62003dd680b47bc0c33bbc",
     "provider": "offline"
   },
   "data": {
-    "id": "7287a56c-d01f-4971-9543-a6f5809bd6a9",
-    "createdAt": "2026-12-06T04:22:46.340Z",
+    "id": "41376e84-44e3-4103-b471-dc60170ae5dc",
+    "createdAt": "2026-12-06T09:37:10.966Z",
     "status": "COMPLETED",
     "config": {
       "profiles": [
@@ -129,19 +129,19 @@
     "samples": [
       {
         "index": 0,
-        "taskId": "c0da5c95-0f5a-441d-9561-2caac050fb75",
-        "runId": "2ef79603-b637-4562-9766-e6e565c93028",
+        "taskId": "bd3939cc-1db0-4af7-ad48-34c558fc31c5",
+        "runId": "6daee44f-22b4-4af1-b6c4-607e453ab0d4",
         "caseId": "sales-basic",
         "profileId": "e1-a",
         "revision": 1,
         "repetition": 1,
         "status": "SUCCEEDED",
-        "startedAt": "2026-12-06T04:22:47.190Z",
-        "endedAt": "2026-12-06T04:22:57.116Z",
+        "startedAt": "2026-12-06T09:37:11.537Z",
+        "endedAt": "2026-12-06T09:37:19.584Z",
         "passed": true,
         "reason": null,
-        "durationMs": 9926,
-        "configHash": "6306a30e0156a4ef83eb045095287ab1a358530249825c023fca0df66d3704cb",
+        "durationMs": 8047,
+        "configHash": "98edac8c19da3ae9b93439711365179f386554cac3d6c0fac7a34deb7d7e3469",
         "usage": {
           "turns": 7,
           "toolCalls": 6,
@@ -154,6 +154,7 @@
           "retries": 0,
           "compactions": 0
         },
+        "currency": null,
         "estimatedCost": null,
         "price": null,
         "toolErrors": 0,
@@ -164,25 +165,25 @@
           true
         ],
         "modelMs": 0,
-        "toolMs": 7044,
+        "toolMs": 5874,
         "compactions": 0,
         "reportedCompletions": 1
       },
       {
         "index": 1,
-        "taskId": "e3a51bfe-13e2-4436-ba87-589f52da2316",
-        "runId": "cd1fcfe2-a831-4ac3-b5ca-25899d79422f",
+        "taskId": "ea5e28d4-073e-433d-9a2a-38c4d377f929",
+        "runId": "623b96a7-2fbf-45a4-b70e-56aae1f806de",
         "caseId": "sales-basic",
         "profileId": "e1-b",
         "revision": 1,
         "repetition": 1,
         "status": "SUCCEEDED",
-        "startedAt": "2026-12-06T04:22:57.978Z",
-        "endedAt": "2026-12-06T04:23:08.003Z",
+        "startedAt": "2026-12-06T09:37:20.480Z",
+        "endedAt": "2026-12-06T09:37:31.068Z",
         "passed": true,
         "reason": null,
-        "durationMs": 10025,
-        "configHash": "9a6c21a1b3e1443927d15ce9390f40a9213e5926f0ed7e80b29da1f3cb0931ba",
+        "durationMs": 10588,
+        "configHash": "b29b510fc3c88f18aa291211e7ed30f0bdf8ae119ded65fcdf789d1dfcb9b8b9",
         "usage": {
           "turns": 8,
           "toolCalls": 7,
@@ -195,6 +196,7 @@
           "retries": 0,
           "compactions": 0
         },
+        "currency": null,
         "estimatedCost": null,
         "price": null,
         "toolErrors": 0,
@@ -205,7 +207,7 @@
           true
         ],
         "modelMs": 0,
-        "toolMs": 7145,
+        "toolMs": 7648,
         "compactions": 0,
         "reportedCompletions": 1
       }
@@ -213,6 +215,8 @@
     "groups": [
       {
         "profileId": "e1-a",
+        "estimatedCost": null,
+        "currency": null,
         "planned": 1,
         "valid": 1,
         "passed": 1,
@@ -221,12 +225,14 @@
         "notStarted": 0,
         "checksMeasured": 15,
         "checkRate": 1,
-        "meanMs": 9926,
-        "medianMs": 9926,
-        "p95Ms": 9926
+        "meanMs": 8047,
+        "medianMs": 8047,
+        "p95Ms": 8047
       },
       {
         "profileId": "e1-b",
+        "estimatedCost": null,
+        "currency": null,
         "planned": 1,
         "valid": 1,
         "passed": 1,
@@ -235,9 +241,9 @@
         "notStarted": 0,
         "checksMeasured": 15,
         "checkRate": 1,
-        "meanMs": 10025,
-        "medianMs": 10025,
-        "p95Ms": 10025
+        "meanMs": 10588,
+        "medianMs": 10588,
+        "p95Ms": 10588
       }
     ]
   }

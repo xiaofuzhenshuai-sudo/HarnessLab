@@ -6,25 +6,25 @@
 
 | 实验 | 配置 | case | 终态 | checks | 估算输入 token | 估算输出 token | Skill 激活 | 压缩 | 工具错误 | 端到端 ms | 工具 ms |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| E1 | disabled | sales-basic | SUCCEEDED | 15/15 | 12033 | 247 | 0 | 0 | 0 | 9926 | 7044 |
-| E1 | on_demand | sales-basic | SUCCEEDED | 15/15 | 19181 | 281 | 1 | 0 | 0 | 10025 | 7145 |
-| E2 | eager | sales-basic | SUCCEEDED | 15/15 | 18473 | 247 | 0 | 0 | 0 | 9789 | 7153 |
-| E2 | on_demand | sales-basic | SUCCEEDED | 15/15 | 19181 | 281 | 1 | 0 | 0 | 8592 | 5918 |
-| E3 | full | combined-basic | SUCCEEDED | 30/30 | 55744 | 554 | 3 | 0 | 0 | 16928 | 14316 |
-| E3 | managed | combined-basic | SUCCEEDED | 30/30 | 38801 | 554 | 3 | 13 | 0 | 16752 | 14157 |
-| E4 | 不修复 | sales-basic | FAILED | 10/15 | 15630 | 239 | 1 | 0 | 0 | 7736 | 5035 |
-| E4 | 最多修复一次 | sales-basic | SUCCEEDED | 15/15 | 22786 | 304 | 1 | 0 | 0 | 12315 | 7811 |
+| E1 | disabled | sales-basic | SUCCEEDED | 15/15 | 12033 | 247 | 0 | 0 | 0 | 8047 | 5874 |
+| E1 | on_demand | sales-basic | SUCCEEDED | 15/15 | 19181 | 281 | 1 | 0 | 0 | 10588 | 7648 |
+| E2 | eager | sales-basic | SUCCEEDED | 15/15 | 18473 | 247 | 0 | 0 | 0 | 11014 | 8456 |
+| E2 | on_demand | sales-basic | SUCCEEDED | 15/15 | 19181 | 281 | 1 | 0 | 0 | 9812 | 7412 |
+| E3 | full | combined-basic | SUCCEEDED | 30/30 | 55744 | 554 | 3 | 0 | 0 | 18646 | 15341 |
+| E3 | managed | combined-basic | SUCCEEDED | 30/30 | 38801 | 554 | 3 | 13 | 0 | 20042 | 16515 |
+| E4 | 不修复 | sales-basic | FAILED | 10/15 | 15630 | 239 | 1 | 0 | 0 | 9761 | 6374 |
+| E4 | 最多修复一次 | sales-basic | SUCCEEDED | 15/15 | 22786 | 304 | 1 | 0 | 0 | 16687 | 10179 |
 
 E1 两组读取相同输入。脚本调用次数随激活策略改变。E2 eager 与 on_demand 分别消耗 18473 和 19181 个估算输入 token。单个小任务的激活请求本身有历史与工具 schema 开销。E3 在相同的窗口与 3% 阈值下，managed 触发 13 次压缩。两组输入估计差为 16943。压缩采用确定性本地摘要，未新增模型请求。
 
-E4 首次脚本刻意漏掉报告写入动作。A 组验证序列为 [false]，B 组为 [false,true]。A 组保留失败样本 bc6677e7-3748-43e4-9773-cd0e5ded2ec7。修复组额外消耗 7156 个估算输入 token。以脚本终止交付声明为口径，错误声明为 1/1 和 1/2；以每个 run 最终终止声明为口径，错误交付为 1/1 和 0/1。生产 SUCCEEDED 仅发生在最终验证通过后。
+E4 首次脚本刻意漏掉报告写入动作。A 组验证序列为 [false]，B 组为 [false,true]。A 组保留失败样本 ce4d9f00-37c5-401c-96f3-a0df2073a68a。修复组额外消耗 7156 个估算输入 token。以脚本终止交付声明为口径，错误声明为 1/1 和 1/2；以每个 run 最终终止声明为口径，错误交付为 1/1 和 0/1。生产 SUCCEEDED 仅发生在最终验证通过后。
 
 ## E5 写入后的真实进程中断
 
 | 策略 | 验证通过 | 故障前 tool.start | 重启后 tool.start | 复用/核对 | 已提交回执 | 跨工作区重复产物名 | 恢复 ms | 全程 ms |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| rerun | true | 4 | 14 | 0 | 8 | 1 | 19798 | 32511 |
-| resume | true | 4 | 10 | 1 | 7 | 0 | 14247 | 26747 |
+| rerun | true | 4 | 14 | 0 | 8 | 1 | 22617 | 36364 |
+| resume | true | 4 | 10 | 1 | 7 | 0 | 21635 | 34279 |
 
 combined-basic 在 Docker 写入并保存本地回执后、工具 outcome 提交前 SIGKILL。控制器等待新 API 判定中断，分别从头重跑或从同一个 run 恢复。跨工作区重复产物名用于估算重做的业务步骤。真实回执数与 tool.start、复用计数分别列出。耗时包括 lease 过期与 API 重启；recoveryMs 从调用恢复或重跑端点前开始。原始文件中的 usage 是最终 run 的累计值，rerun 组丢弃的第一次调用开销不含在该计数中。
 
@@ -43,14 +43,14 @@ Windows x64，Node v26.13.1，每臂单 case、一次重复、单 worker。文�
 
 | 实验 | 启动 UTC | 执行时 HEAD | 有未提交开发内容 | 原始 JSON SHA-256 前缀 |
 |---|---|---|---|---|
-| E1 | 2026-12-06T04:22:43.708Z | ee1d4fb0ebe7 | true | 85aa82e686801301 |
-| E2 | 2026-12-06T04:22:43.708Z | ee1d4fb0ebe7 | true | 0a61cb23d93d0b08 |
-| E3 | 2026-12-06T04:22:43.708Z | ee1d4fb0ebe7 | true | 0858a609347bd30a |
-| E4 | 2026-12-06T04:22:43.708Z | ee1d4fb0ebe7 | true | 4ef513e759b5e63d |
-| E5 | 2026-12-06T04:22:43.783Z | ee1d4fb0ebe7 | true | da1b85f033d1a09e |
-| E6 | 2026-12-06T04:22:43.708Z | ee1d4fb0ebe7 | true | 062adc59210d63f2 |
+| E1 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | 34edd0eaf9dbcb32 |
+| E2 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | c012674d8e8677ce |
+| E3 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | a37e9c3b882dc4c1 |
+| E4 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | c432a9921def24f3 |
+| E5 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | 4521cdec1f615e17 |
+| E6 | 2026-12-06T09:37:09.196Z | ad86a36f3c6b | false | defa6b3faeb6064d |
 
-工作树含并行开发中的改动，HEAD 单独不能重建当时所有字节。各记录另含 lockfile SHA-256。完整源码以交付提交为准。
+每份原始记录保留采样时的提交、工作树状态和 lockfile SHA-256。可检出表中提交，使用相同输入与 profile 重跑。
 
 在仓库根目录安装依赖、构建 runner 镜像后执行以下命令。默认将新实验保存在 data/experiments，可将其与交付证据分别比较。
 

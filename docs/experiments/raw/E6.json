@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "revision": "ee1d4fb0ebe7c56ade27b9956c5c10cba60eb25b",
-    "dirty": true,
+    "revision": "ad86a36f3c6b5fa37bf39df494332973dacb201a",
+    "dirty": false,
     "platform": "win32",
     "node": "v26.13.1",
-    "at": "2026-12-06T04:22:43.708Z",
-    "lockSha256": "83dc31b9e908f8e903c8cc143e299e54af651cdff2a099bf5159a34769413373",
+    "at": "2026-12-06T09:37:09.196Z",
+    "lockSha256": "007e5a8539a89b346c86de82117ebef62084381e5e62003dd680b47bc0c33bbc",
     "provider": "offline"
   },
   "data": [
