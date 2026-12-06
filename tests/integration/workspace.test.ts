@@ -56,11 +56,13 @@ describe.skipIf(!docker)("Docker runner integration (requires prebuilt image)",(
     const target=path.join(dir,"artifacts","cleaned.csv");
     await writeFile(target,(await readFile(target)).toString()+"altered");
     expect(await reconcileEffect(dir,"receipt-case")).toBeNull();
+    await expect(call("run_report_action",{action:"clean_sales"},"receipt-case")).rejects.toThrow("EFFECT_UNKNOWN");
   },45000);
   it("rejects incomplete delivery using the independent container",async()=>{
     const result=await validateRun(dir,"sales");
     expect(result.passed).toBe(false);expect(result.errors).toContain("file/report.docx");
   },45000);
 });
+
 
 

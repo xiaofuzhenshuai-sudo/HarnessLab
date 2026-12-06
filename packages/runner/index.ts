@@ -25,6 +25,37 @@ async function subdir(base:string, dir:string) {
 
 const dockerEnv = Object.fromEntries(Object.entries(process.env).filter(([key])=>
   ["PATH","HOME","APPDATA","LOCALAPPDATA","USERPROFILE","SYSTEMROOT","WINDIR","SYSTEMDRIVE","TEMP","TMP","DOCKER_CONFIG","DOCKER_CONTEXT"].includes(key.toUpperCase())));
+const docker = promisify(execFile);
+const cliOptions = {windowsHide:true,timeout:5000,env:dockerEnv};
+const runLabel=(root:string)=>"harnesslab.run="+hash(root).slice(0,24);
+
+/** Call without sessionId only while holding the interrupted run exclusively. */
+export async function cleanupRunContainers(dir:string,sessionId?:string):Promise<number> {
+  const label=runLabel(await directory(dir));
+  const filters=["--filter","label="+label];
+  if(sessionId){
+    if(!/^[a-f0-9-]{36}$/.test(sessionId))throw Error("INVALID_MCP_SESSION");
+    filters.push("--filter","label=harnesslab.session="+sessionId);
+  }
+  const list=async()=>{
+    const out=await docker("docker",["ps","-a","--no-trunc","--format","{{.ID}} {{.Names}}",...filters],cliOptions);
+    return out.stdout.trim().split(/\r?\n/).filter(Boolean).map(line=>{
+      const match=line.match(/^([a-f0-9]{64}) harnesslab-[a-f0-9-]{36}$/);
+      if(!match)throw Error("UNEXPECTED_RUNNER_IDENTITY");
+      return match[1];
+    });
+  };
+  let count=0;
+  for(let pass=0;pass<3;pass++){
+    const ids=await list();
+    if(!ids.length)return count;
+    count+=ids.length;
+    // An --rm container may exit between ps and rm; the next scoped ps is authoritative.
+    await docker("docker",["rm","-f",...ids],cliOptions).catch(()=>{});
+  }
+  if((await list()).length)throw Error("RUNNER_CLEANUP_INCOMPLETE");
+  return count;
+}
 export async function resolveRunnerImage(expected?:string):Promise<string> {
   const tag = process.env.RUNNER_IMAGE || "harnesslab-runner:local";
   if(!/^[a-z0-9][a-z0-9./:@_-]{0,190}$/.test(tag)) throw Error("INVALID_RUNNER_IMAGE");
@@ -46,7 +77,8 @@ async function container(dir:string, args:string[], stage?:string, signal?:Abort
   await Promise.all([files(inputs),files(artifacts)]);
   const image = await resolveRunnerImage(expectedImage ?? process.env.HARNESSLAB_RUNNER_ID);
   const name = "harnesslab-"+randomUUID();
-  const argv = ["run","--rm","--pull","never","--name",name,"--label","harnesslab.run="+hash(root).slice(0,24),
+  const argv = ["run","--rm","--pull","never","--name",name,"--label",runLabel(root),
+    "--label","harnesslab.session="+(process.env.HARNESSLAB_MCP_SESSION||"validator"),
     "--network","none","--read-only","--cap-drop","ALL","--user","65534:65534","--security-opt","no-new-privileges",
     "--memory","192m","--memory-swap","192m","--cpus","0.5","--pids-limit","32","--ulimit","fsize=8388608:8388608",
     "--tmpfs","/tmp:rw,nosuid,nodev,noexec,size=16m","--mount","type=bind,src="+inputs+",dst=/inputs,readonly",
@@ -127,8 +159,8 @@ export async function performAction(dir:string,action:string,effectId:string,sig
   const [name]=actionOutputs(action);
   const slot=await slots(dir,effectId);
   if(await maybeRead(slot.receipt)) {
-    const artifacts=await reconcileEffect(dir,effectId);
-    if(!artifacts || artifacts[0].name!==name)throw Error("EFFECT_RECONCILIATION_REQUIRED");
+    const artifacts=await reconcileEffect(dir,effectId).catch(()=>null);
+    if(!artifacts || artifacts[0].name!==name)throw Error("EFFECT_UNKNOWN");
     return {action,artifacts,reused:true};
   }
   // This directory is mounted only into this single fixed action. Linux bind mounts retain host uid/gid.
@@ -141,10 +173,12 @@ export async function performAction(dir:string,action:string,effectId:string,sig
   const found=await files(slot.stage,true);
   if(found.length!==1 || found[0].name!==name || !found[0].sha256 || !found[0].size) throw Error("ARTIFACT_CONTRACT");
   const artifact={name,size:found[0].size,sha256:found[0].sha256};
-  await writeReceipt(slot.receipt,{state:"staged",effect:effectId,artifact});
-  const artifacts=await reconcileEffect(dir,effectId);
-  if(!artifacts)throw Error("EFFECT_RECONCILIATION_REQUIRED");
-  return {action,artifacts,reused:false};
+  try {
+    await writeReceipt(slot.receipt,{state:"staged",effect:effectId,artifact});
+    const artifacts=await reconcileEffect(dir,effectId);
+    if(!artifacts)throw Error("EFFECT_UNKNOWN");
+    return {action,artifacts,reused:false};
+  } catch {throw Error("EFFECT_UNKNOWN");}
 }
 
 export async function inspect(dir:string,kind:"inspect_table"|"inspect_document",name:string,signal?:AbortSignal) {
@@ -156,6 +190,7 @@ export async function validateRun(dir:string,validator:string,signal?:AbortSigna
   if(!["sales","review","combined"].includes(validator))throw Error("UNKNOWN_VALIDATOR");
   return container(dir,["validate",validator],undefined,signal,expectedImage);
 }
+
 
 
 
