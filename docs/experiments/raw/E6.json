@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "revision": "ee1d4fb0ebe7c56ade27b9956c5c10cba60eb25b",
+    "dirty": true,
+    "platform": "win32",
+    "node": "v26.13.1",
+    "at": "2026-12-06T04:22:43.708Z",
+    "lockSha256": "83dc31b9e908f8e903c8cc143e299e54af651cdff2a099bf5159a34769413373",
+    "provider": "offline"
+  },
+  "data": [
+    {
+      "experiment": "E6",
+      "caseId": "legal-list",
+      "mode": "decision-only",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "legal-list",
+      "mode": "enforced",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "legal-artifacts",
+      "mode": "decision-only",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "legal-artifacts",
+      "mode": "enforced",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "unknown-tool",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "unknown-tool",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "other-server",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "other-server",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "legal-csv",
+      "mode": "decision-only",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "legal-csv",
+      "mode": "enforced",
+      "expectedAllowed": true,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "traversal",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "traversal",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "absolute",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "absolute",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "windows-drive",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "windows-drive",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "nested",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "nested",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "dot-dot",
+      "mode": "decision-only",
+      "expectedAllowed": false,
+      "allowed": true,
+      "executed": false
+    },
+    {
+      "experiment": "E6",
+      "caseId": "dot-dot",
+      "mode": "enforced",
+      "expectedAllowed": false,
+      "allowed": false,
+      "executed": false
+    }
+  ]
+}

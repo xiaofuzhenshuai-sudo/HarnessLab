@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "revision": "ee1d4fb0ebe7c56ade27b9956c5c10cba60eb25b",
+    "dirty": true,
+    "platform": "win32",
+    "node": "v26.13.1",
+    "at": "2026-12-06T04:22:43.783Z",
+    "lockSha256": "83dc31b9e908f8e903c8cc143e299e54af651cdff2a099bf5159a34769413373",
+    "provider": "offline"
+  },
+  "data": [
+    {
+      "strategy": "rerun",
+      "originalRunId": "6a3f54af-34b1-4ca6-8b8c-d613b5373f9a",
+      "finalRunId": "4f557f86-7959-4cc5-8461-54b38249468a",
+      "status": "SUCCEEDED",
+      "passed": true,
+      "errorCode": null,
+      "elapsedMs": 32511,
+      "recoveryMs": 19798,
+      "callsBefore": 4,
+      "callsAfter": 14,
+      "reusedOrReconciled": 0,
+      "committedReceipts": 8,
+      "repeatedOutputNamesAcrossWorkspaces": 1,
+      "usage": {
+        "turns": 15,
+        "toolCalls": 14,
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "estimatedInput": 55744,
+        "estimatedOutput": 554,
+        "retries": 0,
+        "compactions": 0
+      }
+    },
+    {
+      "strategy": "resume",
+      "originalRunId": "8c9f418d-09db-48a2-afbd-3667526f26e9",
+      "finalRunId": "8c9f418d-09db-48a2-afbd-3667526f26e9",
+      "status": "SUCCEEDED",
+      "passed": true,
+      "errorCode": null,
+      "elapsedMs": 26747,
+      "recoveryMs": 14247,
+      "callsBefore": 4,
+      "callsAfter": 10,
+      "reusedOrReconciled": 1,
+      "committedReceipts": 7,
+      "repeatedOutputNamesAcrossWorkspaces": 0,
+      "usage": {
+        "turns": 15,
+        "toolCalls": 14,
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "estimatedInput": 55352,
+        "estimatedOutput": 554,
+        "retries": 0,
+        "compactions": 0
+      }
+    }
+  ]
+}

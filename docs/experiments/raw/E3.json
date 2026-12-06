@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "revision": "ee1d4fb0ebe7c56ade27b9956c5c10cba60eb25b",
+    "dirty": true,
+    "platform": "win32",
+    "node": "v26.13.1",
+    "at": "2026-12-06T04:22:43.708Z",
+    "lockSha256": "83dc31b9e908f8e903c8cc143e299e54af651cdff2a099bf5159a34769413373",
+    "provider": "offline"
+  },
+  "data": {
+    "id": "bee05954-0e05-4d31-83af-40e73991e3bc",
+    "createdAt": "2026-12-06T04:23:33.847Z",
+    "status": "COMPLETED",
+    "config": {
+      "profiles": [
+        {
+          "id": "e3-a",
+          "name": "e3-a",
+          "revision": 1,
+          "config": {
+            "provider": "offline",
+            "adapter": "pi",
+            "skillStrategy": "on_demand",
+            "contextPolicy": "full",
+            "model": "deepseek-flash",
+            "limits": {
+              "maxTurns": 32,
+              "maxToolCalls": 48,
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 8192,
+              "maxSeconds": 900,
+              "contextWindow": 64000,
+              "threshold": 0.03,
+              "retries": 1
+            },
+            "allowlist": [
+              "mcp__workspace__list_inputs",
+              "mcp__workspace__inspect_table",
+              "mcp__workspace__inspect_document",
+              "mcp__workspace__run_report_action",
+              "mcp__workspace__list_artifacts",
+              "activate_skill",
+              "read_skill_resource",
+              "read_tool_result"
+            ],
+            "maxRepairs": 2,
+            "approveWrites": false,
+            "thinking": false
+          }
+        },
+        {
+          "id": "e3-b",
+          "name": "e3-b",
+          "revision": 1,
+          "config": {
+            "provider": "offline",
+            "adapter": "pi",
+            "skillStrategy": "on_demand",
+            "contextPolicy": "managed",
+            "model": "deepseek-flash",
+            "limits": {
+              "maxTurns": 32,
+              "maxToolCalls": 48,
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 8192,
+              "maxSeconds": 900,
+              "contextWindow": 64000,
+              "threshold": 0.03,
+              "retries": 1
+            },
+            "allowlist": [
+              "mcp__workspace__list_inputs",
+              "mcp__workspace__inspect_table",
+              "mcp__workspace__inspect_document",
+              "mcp__workspace__run_report_action",
+              "mcp__workspace__list_artifacts",
+              "activate_skill",
+              "read_skill_resource",
+              "read_tool_result"
+            ],
+            "maxRepairs": 2,
+            "approveWrites": false,
+            "thinking": false
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "combined-basic",
+          "scenario": "C",
+          "goal": "交付批次汇总，核对销售净额、文档事项和各阶段的校验值，生成汇总清单与报告。",
+          "inputs": [
+            {
+              "name": "01-orders.csv",
+              "sha256": "8b397620cd9bf15e39329d3ee7f0c2a63e530ffd77ffb436521a8f13ddfe9342"
+            },
+            {
+              "name": "02-orders.xlsx",
+              "sha256": "5b4b26b4175588663b81a9a1ca397a53d9882d25207beaceec5dbb50148a6935"
+            },
+            {
+              "name": "data-dictionary.md",
+              "sha256": "f0511ce2b26c3e8e5a887c7e193092ad594c2858162289ab15885a3544db0312"
+            },
+            {
+              "name": "minutes-final.docx",
+              "sha256": "db830914dcd553c89537919230e20ff607d4f1b1dd0d23d5565a1689616ea29f"
+            },
+            {
+              "name": "minutes-first.txt",
+              "sha256": "8930818970a2afc78dbe1c055cbc38aa26a037d68f457875fc453e816db7ed60"
+            },
+            {
+              "name": "minutes-notes.md",
+              "sha256": "dc142f91c829215955fc9aa3a87dbb53cfe68e3e61b59eeace10fd61859d6095"
+            }
+          ],
+          "expectedArtifacts": [
+            "cleaned.csv",
+            "summary.json",
+            "report.docx",
+            "action_items.json",
+            "report.md",
+            "manifest.json",
+            "overview.md"
+          ],
+          "validator": "combined",
+          "timeoutSeconds": 180,
+          "maxTurns": 24,
+          "faultProfiles": [
+            "model_timeout",
+            "mcp_disconnect",
+            "after_commit"
+          ]
+        }
+      ],
+      "repeat": 1,
+      "suite": "core",
+      "plannedTokens": 416384,
+      "maxEvalRuns": 24,
+      "costUpperBound": null,
+      "online": false,
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "win32"
+      }
+    },
+    "samples": [
+      {
+        "index": 0,
+        "taskId": "3ce8ba61-72c7-40c6-824d-6b806e40df2d",
+        "runId": "aefb8d59-2c15-42f1-bd0b-676c480197bb",
+        "caseId": "combined-basic",
+        "profileId": "e3-a",
+        "revision": 1,
+        "repetition": 1,
+        "status": "SUCCEEDED",
+        "startedAt": "2026-12-06T04:23:34.306Z",
+        "endedAt": "2026-12-06T04:23:51.234Z",
+        "passed": true,
+        "reason": null,
+        "durationMs": 16928,
+        "configHash": "9f2b57ae0ac013dea145eeb22a15f68811ff653fd884422da68b6c04faeab812",
+        "usage": {
+          "turns": 15,
+          "toolCalls": 14,
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "estimatedInput": 55744,
+          "estimatedOutput": 554,
+          "retries": 0,
+          "compactions": 0
+        },
+        "estimatedCost": null,
+        "price": null,
+        "toolErrors": 0,
+        "checksTotal": 30,
+        "checksPassed": 30,
+        "activations": 3,
+        "validations": [
+          true
+        ],
+        "modelMs": 0,
+        "toolMs": 14316,
+        "compactions": 0,
+        "reportedCompletions": 1
+      },
+      {
+        "index": 1,
+        "taskId": "7bfcec00-99a0-4550-9bc2-d85107540448",
+        "runId": "f320815d-aa98-4219-b2bb-9b9c24f406fe",
+        "caseId": "combined-basic",
+        "profileId": "e3-b",
+        "revision": 1,
+        "repetition": 1,
+        "status": "SUCCEEDED",
+        "startedAt": "2026-12-06T04:23:52.084Z",
+        "endedAt": "2026-12-06T04:24:08.836Z",
+        "passed": true,
+        "reason": null,
+        "durationMs": 16752,
+        "configHash": "46b1804766d83dc2df938ecd2c037a897d099e3334189670842eb92f2c743fa9",
+        "usage": {
+          "turns": 15,
+          "toolCalls": 14,
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "estimatedInput": 38801,
+          "estimatedOutput": 554,
+          "retries": 0,
+          "compactions": 13
+        },
+        "estimatedCost": null,
+        "price": null,
+        "toolErrors": 0,
+        "checksTotal": 30,
+        "checksPassed": 30,
+        "activations": 3,
+        "validations": [
+          true
+        ],
+        "modelMs": 0,
+        "toolMs": 14157,
+        "compactions": 13,
+        "reportedCompletions": 1
+      }
+    ],
+    "groups": [
+      {
+        "profileId": "e3-a",
+        "planned": 1,
+        "valid": 1,
+        "passed": 1,
+        "successRate": 1,
+        "cancelled": 0,
+        "notStarted": 0,
+        "checksMeasured": 30,
+        "checkRate": 1,
+        "meanMs": 16928,
+        "medianMs": 16928,
+        "p95Ms": 16928
+      },
+      {
+        "profileId": "e3-b",
+        "planned": 1,
+        "valid": 1,
+        "passed": 1,
+        "successRate": 1,
+        "cancelled": 0,
+        "notStarted": 0,
+        "checksMeasured": 30,
+        "checkRate": 1,
+        "meanMs": 16752,
+        "medianMs": 16752,
+        "p95Ms": 16752
+      }
+    ]
+  }
+}

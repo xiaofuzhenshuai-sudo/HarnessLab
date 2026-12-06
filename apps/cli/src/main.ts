@@ -1,7 +1,9 @@
 import { parseArgs } from 'node:util'
 import { writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 
+if(existsSync('.env'))process.loadEnvFile('.env')
 const { values, positionals } = parseArgs({ allowPositionals:true, options:{
   case:{type:'string'}, profile:{type:'string'}, run:{type:'string'}, export:{type:'string'},
   suite:{type:'string'}, profiles:{type:'string'}, repeat:{type:'string'}, experiment:{type:'string'},
