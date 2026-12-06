@@ -8,7 +8,7 @@ import {connectWorkspace} from '../../../packages/mcp-gateway/index.ts';
 import {SkillSession} from '../../../packages/skills/index.ts';
 import {runRuntime} from '../../../packages/runtime/index.ts';
 import type {Message, RuntimeUsage} from '../../../packages/runtime/types.ts';
-import {reconcileEffect,validateRun,resolveRunnerImage} from '../../../packages/runner/index.ts';
+import {reconcileEffect,validateRun,resolveRunnerImage,cleanupRunContainers} from '../../../packages/runner/index.ts';
 import {Gateway} from './gateway.ts';
 import {offlineSteps} from './offline.ts';
 
@@ -36,22 +36,33 @@ export class Scheduler{
   }
   async resume(key:string){
     const db=this.db,r=db.run(key);if(r.status!=='INTERRUPTED')throw new Fault('RESUME_UNSAFE',409);
+    const recoveryOwner=id();
+    db.tx(()=>{transition(db,key,'RECOVERING');db.set('UPDATE runs SET owner=?,lease=? WHERE id=?',recoveryOwner,Date.now()+60000,key)});
+    try{
     const cp=db.one('SELECT * FROM checkpoints WHERE runId=? ORDER BY id DESC LIMIT 1',key);
     if(!cp||sha(cp.state)!==cp.hash)throw new Fault('NO_SAFE_CHECKPOINT',409);
     const cfg=parse(r.config),dir=join(db.dir,'runs',key);
     if(digest(cfg)!==r.configHash||sha(readFileSync('package-lock.json'))!==cfg.dependencyHash || cfg.runnerImage!==(process.env.RUNNER_IMAGE??'harnesslab-runner:local'))throw new Fault('CONFIG_CHANGED',409);
     if(readdirSync(join(dir,'inputs')).length!==cfg.inputs.length||cfg.inputs.some((i:{name:string,sha256:string})=>sha(safeFile(join(dir,'inputs'),i.name))!==i.sha256))throw new Fault('INPUT_CHANGED',409);
     if(cfg.runnerImageId && await resolveRunnerImage()!==cfg.runnerImageId)throw new Fault('RUNNER_IMAGE_CHANGED',409);
+    await cleanupRunContainers(dir);
     const pending=db.all("SELECT * FROM tool_invocations WHERE runId=? AND status='started' AND name='mcp__workspace__run_report_action'",key);
     const verified=new Set<string>();
     for(const p of pending){
       const receipt=await reconcileEffect(dir,p.effect);
-      if(!receipt){db.tx(()=>transition(db,key,'NEEDS_RECONCILIATION','EFFECT_UNKNOWN'));throw new Fault('EFFECT_UNKNOWN',409)}
+      if(!receipt){db.tx(()=>transition(db,key,'NEEDS_RECONCILIATION','EFFECT_UNKNOWN',recoveryOwner));throw new Fault('EFFECT_UNKNOWN',409)}
       for(const item of receipt)verified.add(item.name);
     }
     const prior=openState(db.dir,cp.state).artifacts as {name:string,sha256:string}[];
-    for(const a of prior)if(!verified.has(a.name)&&sha(safeFile(join(dir,'artifacts'),a.name))!==a.sha256)throw new Fault('ARTIFACT_CHANGED',409);
-    db.tx(()=>transition(db,key,'QUEUED'));return {id:key,status:'QUEUED'}
+    // A write outcome can reach SQLite after the last checkpoint; match its published hashes too.
+    const expected=new Map(prior.map(a=>[a.name,a.sha256]));
+    const outcomes=db.all("SELECT payload FROM events WHERE runId=? AND seq>? AND type='tool.end' ORDER BY seq",key,cp.seq);
+    for(const e of outcomes){const p=parse(e.payload);if(p.name!=='mcp__workspace__run_report_action')continue;
+      for(const a of p.result?.artifacts??[])expected.set(a.name,a.sha256)}
+    for(const [name,hash] of expected)if(!verified.has(name)&&sha(safeFile(join(dir,'artifacts'),name))!==hash)throw new Fault('ARTIFACT_CHANGED',409);
+    if(readdirSync(join(dir,'artifacts')).some(n=>!expected.has(n)&&!verified.has(n)))throw new Fault('UNREGISTERED_OUTPUT',409);
+    db.tx(()=>transition(db,key,'QUEUED',null,recoveryOwner));return {id:key,status:'QUEUED'}
+    }catch(e){if(db.run(key).owner===recoveryOwner)db.tx(()=>transition(db,key,'INTERRUPTED','RESUME_CHECK_FAILED',recoveryOwner));throw e}
   }
   async execute(key:string,c:AbortController){
     const db=this.db,dir=join(db.dir,'runs',key),r=db.run(key),cfg=parse(r.config);

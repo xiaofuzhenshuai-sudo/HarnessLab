@@ -78,7 +78,7 @@ export class Gateway{
       this.fence();
       // Losing a transport after dispatch does not establish whether a write happened.
       const dispatched=db.one('SELECT status FROM tool_invocations WHERE id=?',inv.id).status==='started';
-      if(write && dispatched && (signal.aborted||/closed|disconnect|timeout|timed out|transport/i.test(String(e)))){
+      if(write && dispatched && (signal.aborted||/closed|disconnect|timeout|timed out|transport|EFFECT_UNKNOWN|RECONCILIATION_REQUIRED/i.test(String(e)))){
         db.tx(()=>transition(db,key,'NEEDS_RECONCILIATION','EFFECT_UNKNOWN',this.owner));throw e;
       }
       db.tx(()=>{db.set("UPDATE tool_invocations SET status='error' WHERE id=?",inv.id);this.evt('tool.error',{...common,error:String(e).slice(0,240),durationMs:Date.now()-started})});throw e;
