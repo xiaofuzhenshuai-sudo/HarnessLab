@@ -8,6 +8,7 @@ import {profile} from './config.ts';
 import {id,now,json,parse} from './db.ts';
 import {Fault,scrub,safeFile,sha} from '../../../packages/security/index.ts';
 import {Scheduler} from './worker.ts';
+import {openApiDocument} from './openapi.ts';
 const exec=promisify(execFile),P='/api/v1';
 const key=(r:FastifyRequest)=>(r.params as Record<string,string>).id;
 const query=(r:FastifyRequest)=>r.query as Record<string,string>;
@@ -31,7 +32,7 @@ export function routes(app:FastifyInstance,catalog:Catalog,worker:Scheduler){
    const usage=parse(r.usage);
    return scrub({...r,usage,config:{...cfg,skills:cfg.skills.map((s:any)=>({name:s.name,hash:s.hash}))},validation,estimatedCost:estimateCost(usage,cfg.price),billingSource:cfg.price?.source??null});
  };
- app.get(P+'/openapi.json',()=>({openapi:'3.1.0',info:{title:'HarnessLab Local API',version:'1.0'},paths:Object.fromEntries([...new Set(paths.map(p=>p.url))].map(url=>[url.replace(/:(\w+)/g,'{$1}'),Object.fromEntries(paths.filter(p=>p.url===url).map(p=>[String(p.method).toLowerCase(),{responses:{default:{description:'JSON result or structured error'}}}]))]))}));
+ app.get(P+'/openapi.json',()=>openApiDocument(paths));
  app.get(P+'/health',async()=>{if(Date.now()-checked>15000){checked=Date.now();try{await exec('docker',['image','inspect',process.env.RUNNER_IMAGE??'harnesslab-runner:local','--format','{{.Id}}'],{timeout:3500,windowsHide:true});runner='ready'}catch{runner='unavailable'}}
    return {db:db.one('PRAGMA journal_mode').journal_mode,runner,providerConfigured:!!process.env.DEEPSEEK_API_KEY,model:process.env.MODEL_ID??'deepseek-flash',mcp:catalog.registryHash?'ready':'unavailable',node:process.version}});
  const profileRow=(k:string)=>{const p=db.one('SELECT * FROM profiles WHERE id=?',k);if(!p)throw new Fault('PROFILE_NOT_FOUND',404);return {...p,config:parse(p.config)}};
@@ -86,4 +87,3 @@ export function routes(app:FastifyInstance,catalog:Catalog,worker:Scheduler){
  app.post(P+'/mcp/servers/:id/connect',async r=>{workspace(r);await catalog.discover();return server()[0]});
 }
 function estimateCost(u:any,p:any){if(!p||!u.turns||u.estimatedInput||u.estimatedOutput)return null;return (u.input*p.input+u.output*p.output+u.cacheRead*p.cacheRead+u.cacheWrite*p.cacheWrite)/1000000}
-

@@ -49,7 +49,7 @@ export function registerEval(app:FastifyInstance,db:DatabaseSync){
        const c=r.validation?.checks as Array<{passed:boolean}>|undefined
        const errors=db.prepare("SELECT COUNT(*) AS n FROM events WHERE runId=? AND type IN ('tool.error','tool.denied')").get(next.runId)
        settle.run(r.status,JSON.stringify({startedAt:r.startedAt,endedAt:r.endedAt,passed:r.validation?.passed??null,reason:r.errorCode??null,
-         durationMs:r.startedAt&&r.endedAt?Date.parse(r.endedAt)-Date.parse(r.startedAt):null,configHash:r.configHash,usage:r.usage,
+         durationMs:r.startedAt&&r.endedAt?Date.parse(r.endedAt)-Date.parse(r.startedAt):null,configHash:r.configHash,usage:r.usage,currency:r.config.price?.currency??null,
          estimatedCost:r.estimatedCost??null,price:r.config?.price??null,toolErrors:Number(errors?.n??0),checksTotal:c?.length??null,checksPassed:c?.filter(x=>x.passed).length??null}),id,next.index)
      }catch(e){if(next.runId){app.log.warn({experiment:id},'experiment polling failed');return}
        settle.run('SUBMISSION_FAILED',JSON.stringify({reason:e instanceof Error?e.message:'submission failure'}),id,next.index)}
