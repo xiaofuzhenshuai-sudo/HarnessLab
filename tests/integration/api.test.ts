@@ -1,5 +1,5 @@
 import {afterAll,beforeAll,it,expect} from 'vitest';
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,rmSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -50,8 +50,14 @@ it('locks profiles and inputs per run, binds approvals, downloads real artifacts
    expect(s).not.toContain('id: 6\n');
  }finally{ctl.abort()}
  const a=(await req('/runs/'+run+'/artifacts')).json()[0];
- expect((await req('/artifacts/'+a.id+'/download')).rawPayload).toEqual(readFileSync(join(dir,'runs',run,'artifacts',a.name)));
- writeFileSync(join(dir,'runs',run,'artifacts',a.name),'changed');expect((await req('/artifacts/'+a.id+'/download')).statusCode).toBe(409);expect((await req('/runs/'+run)).json().validation.passed).toBe(false);
+ const target=join(dir,'runs',run,'artifacts',a.name);
+ expect((await req('/artifacts/'+a.id+'/download')).rawPayload).toEqual(readFileSync(target));
+ // The container owns the inode on Linux. The host owns the directory and can replace the file.
+ const replacement=target+'.tampered';
+ writeFileSync(replacement,'changed',{flag:'wx'});
+ renameSync(replacement,target);
+ expect((await req('/artifacts/'+a.id+'/download')).statusCode).toBe(409);
+ expect((await req('/runs/'+run)).json().validation.passed).toBe(false);
  expect((await req('/runs/'+run+'/resume','POST',{})).statusCode).toBe(409);
 });
 it.each(['deny','expire','cancel'])('%s prevents a pending write',async mode=>{

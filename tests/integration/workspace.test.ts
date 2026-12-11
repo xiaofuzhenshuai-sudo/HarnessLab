@@ -1,5 +1,5 @@
 import { beforeAll, afterAll, expect, it, describe } from "vitest";
-import { copyFile, mkdir, mkdtemp, writeFile, readFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, writeFile, readFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -54,7 +54,9 @@ describe.skipIf(!docker)("Docker runner integration (requires prebuilt image)",(
     expect((await call("run_report_action",{action:"clean_sales"},"receipt-case")).reused).toBe(true);
     expect(await reconcileEffect(dir,"receipt-case")).toEqual(artifacts);
     const target=path.join(dir,"artifacts","cleaned.csv");
-    await writeFile(target,(await readFile(target)).toString()+"altered");
+    const replacement=target+".tampered";
+    await writeFile(replacement,(await readFile(target)).toString()+"altered",{flag:"wx"});
+    await rename(replacement,target);
     expect(await reconcileEffect(dir,"receipt-case")).toBeNull();
     await expect(call("run_report_action",{action:"clean_sales"},"receipt-case")).rejects.toThrow("EFFECT_UNKNOWN");
   },45000);
