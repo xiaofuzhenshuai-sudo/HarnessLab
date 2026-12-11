@@ -11,7 +11,7 @@
 |M3 · HL-06|api/src/lifecycle.ts、worker.ts、gateway.ts、private-state.ts|真实 SIGKILL、重启、写入凭据核对、未知状态的暂停|已实现，范围为本地受控产物|
 |M3 · HL-07 / HL-08|packages/security、api/src/routes.ts、db.ts|Origin/Host、审批、SSE 补读、Trace 导出、synthetic canary|已实现|
 |M4 · HL-10 · C|packages/eval、apps/web、scripts/experiments、tests/e2e|浏览器运行→审批→产物→实验；E1–E6 原始记录|离线通过；正式付费实验待授权|
-|M5 · 工程交付|docs/、README、compose.yaml、.github/workflows|干净安装、构建、全量测试及 A01–A20 矩阵|本机交付；托管 CI 暂无 run ID|
+|M5 · 工程交付|docs/、README、compose.yaml、.github/workflows|干净安装、全量测试、托管 CI 及 A01–A20 矩阵|公开仓库已发布，托管 CI 通过；在线验收待密钥和授权|
 
 每项的 PASS / BLOCKED 口径、日期、运行命令和数值见 [最终验收](ACCEPTANCE_REPORT.md)。开发期间的实测失败与修复见 [测试报告](TEST_REPORT.md)。
 

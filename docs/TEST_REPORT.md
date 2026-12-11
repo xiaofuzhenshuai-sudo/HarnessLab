@@ -30,5 +30,7 @@
 
 ## 外部依赖
 
+修复提交 `27bc459` 在 Windows 的两个相关集成文件中通过全部 15 项测试。托管 Ubuntu 复验通过构建、隔离与权限探针、112 项 Vitest、25 项 pytest、1 项 Playwright。[托管复验](https://github.com/xiaofuzhenshuai-sudo/HarnessLab/actions/runs/48755638643)
+
 无真实密钥时 DeepSeek smoke 明确退出 2，未产生计费请求。正式在线评测和托管 CI 的执行状态见 [20 项验收](ACCEPTANCE_REPORT.md)。Windows + Docker Desktop 是本次完整复验环境，Linux UID 兼容性另有专项容器测试。
 

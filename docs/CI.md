@@ -21,5 +21,7 @@ npm run test:e2e
 
 Linux CI 使用 `playwright install --with-deps chromium` 同时安装浏览器系统依赖。Windows 配置可使用本机 Edge。业务探针和 CI 应先构建镜像。数据、Docker 临时镜像与浏览器缓存均在受控测试环境生成。CI 的时间和模型消耗不包括任何收费评测。
 
-本机验证平台是 Windows PowerShell + Docker Desktop 的 Linux 容器。业务与边界执行记录见 `docs/evidence/workspace.log` 和 `docs/evidence/docker-security.log`；应用层全量测试数量以 `docs/ACCEPTANCE_REPORT.md` 为准。另用 Docker 原生 Linux 文件系统的临时卷检查 POSIX 权限，65534 写入专属 stage，宿主侧 1000 账户成功原子发布该产物，见 `docs/evidence/linux-permissions.log`。项目未推送至远端，GitHub 托管 runner 尚无执行编号。
+本机验证平台是 Windows PowerShell + Docker Desktop 的 Linux 容器。业务与边界执行记录见 [工作区探针](evidence/workspace.log) 和 [Docker 隔离探针](evidence/docker-security.log)。Docker 原生 Linux 文件系统另行验证了 POSIX 权限。UID 65534 写入专属 stage，宿主侧 UID 1000 成功原子发布产物。[Linux 权限记录](evidence/linux-permissions.log)
+
+2026-12-11，提交 `27bc459` 在 GitHub 托管 Ubuntu 24.04 runner 上完成整个工作流。构建、MCP、Docker 隔离及 Linux 权限探针通过，112 项 Vitest、25 项 pytest、1 项 Playwright 通过。[托管运行](https://github.com/xiaofuzhenshuai-sudo/HarnessLab/actions/runs/48755638643)
 

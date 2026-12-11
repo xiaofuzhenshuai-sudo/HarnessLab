@@ -30,6 +30,9 @@ git status --short
 ## 尚待外部条件
 
 - A03、A14、A15 的在线部分需要在本机设置 DEEPSEEK_API_KEY。正式多组评测还需明确费用授权。默认三项、四 case、每臂三次的计划为 72 runs。可先运行只展示计划的 `npx tsx scripts/experiments/online.ts`。
-- A20 的 GitHub 托管 CI 尚无运行编号。独立仓库保存在本机，工作流与本机实测输出随源码交付。
 - P1（远程 MCP、跨会话记忆、多模型能力对照和高级回放）未纳入本次实现。数据保留、隐私和恢复边界见对应文档。独立业务验证覆盖已声明的结构、来源和统计规则；开放域语言质量需要另行评价。
+
+## 公开发布
+
+2026-12-11 发布源码和原始交付标签 `harnesslab-local-v1`。提交 `27bc459` 修正了托管 Linux 的产物篡改测试，托管 CI 随后通过，A20 完成验收。[公开仓库](https://github.com/xiaofuzhenshuai-sudo/HarnessLab) · [托管运行](https://github.com/xiaofuzhenshuai-sudo/HarnessLab/actions/runs/48755638643)
 

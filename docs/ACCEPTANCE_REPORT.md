@@ -2,7 +2,7 @@
 
 2026-12-06，在 Windows x64、Docker Desktop Linux Engine 29.10.1 上执行。应用源码基线为 `ad86a36f3c6b5fa37bf39df494332973dacb201a`；实验、报告与交付标记在其后提交。使用 Node v26.13.1、npm 11.20.0、SQLite 3.54.1、Pi 1.8.0、MCP SDK 1.32.2、Vue 3 与 Vite 7.3.8。数值来自本次安装、应用运行、容器和测试进程。
 
-**按完整项目书验收：16 项 PASS、4 项 BLOCKED。** A14、A15 同时考虑第 5 节中真实模型演示要求。A20 同时考虑第 9 节中 CI 实际执行要求。未运行的收费实验独立列于实验报告。
+2026-12-11 补充验收。公开发布后，GitHub Actions 在 Ubuntu 上完成托管验证，A20 更新为 PASS。当前为 **17 项 PASS、3 项 BLOCKED**。A14、A15 同时考虑第 5 节中真实模型演示要求。未运行的收费实验见[实验报告](experiments/REPORT.md)。
 
 |ID|状态|实际验收动作、证据和边界|
 |---|---|---|
@@ -25,7 +25,7 @@
 |A17|PASS|实验中心按不同配置实际提交同一 case，保存逐样本 run、验证结果和聚合，支持取消及 JSON/CSV/Markdown 导出。离线 E1–E6 已运行并导出。正式模型实验待密钥和批量费用授权。[实验报告](experiments/REPORT.md)|
 |A18|PASS|CLI 和 Vue 共用本机 API。Playwright 从提交、刷新、批准两次、下载验证产物到双组实验导出完成一次完整流程。[浏览器记录](evidence/playwright.log)|
 |A19|PASS|受控 canary 禁止请求拦截 7/7、合法误拒 0/3。实际 MCP 进程、API、SSE、公开 Trace 的合成凭据测试通过；thinking 续传 checkpoint 使用加密。[隐私复测](evidence/provider-privacy.md) · [受控样本](experiments/raw/E6.json)|
-|A20|BLOCKED|源码、lockfile、自动化测试、工作流、架构、ADR、执行报告与学习资料齐备。本机安装构建及验证结果见测试报告。独立仓库未配置远端；GitHub 托管 CI 实际运行仍待仓库发布授权与可用远端。[工作流](../.github/workflows/ci.yml) · [本机验证](TEST_REPORT.md)|
+|A20|PASS|源码、lockfile、工作流、架构、ADR、执行报告与学习资料齐备。2026-12-11 在 Ubuntu 24.04 的托管运行中，构建与边界探针通过，112 项 Vitest、25 项 pytest、1 项 Playwright 通过。[GitHub Actions](https://github.com/xiaofuzhenshuai-sudo/HarnessLab/actions/runs/48755638643) · [测试报告](TEST_REPORT.md)|
 
 ## 核对演示记录
 
