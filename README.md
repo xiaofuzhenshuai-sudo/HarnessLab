@@ -1,8 +1,24 @@
 # HarnessLab
 
-HarnessLab 是本地优先的智能体运行与评测工作台。用同一套 Pi runtime 运行销售分析、文档核对与多阶段交付任务，再从工具事件、独立验证结果和故障恢复记录中复查模型完成了哪些步骤。它与 TracePilot 的分工是 Agent 运行控制与评测，项目不依赖向量数据库。
+[English](README.en.md) · [架构](docs/architecture/runtime.md) · [故障演示](docs/experiments/RECOVERY.md) · [测试报告](docs/TEST_REPORT.md) · [CI](https://github.com/xiaofuzhenshuai-sudo/HarnessLab/actions/workflows/ci.yml)
 
-![真实工作台运行截图](docs/screenshots/workbench.png)
+**Agent 已经把文件写到磁盘，服务却在登记结果前崩溃。重启后，该再写一次吗？**
+
+HarnessLab 是本地 Agent 运行与评测工作台。它用 Pi 驱动执行循环，通过 MCP 调用受限 Docker 工具，把审批、工具调用和检查点记入 SQLite。恢复时先核对写入回执和文件内容。证据充分就复用结果，无法确认就暂停，最终由独立验证器检查交付文件。
+
+## 一次任务，两次进程崩溃
+
+演示任务把会议纪要整理成行动清单和核对报告。第一次中断发生在等待审批时，第二次发生在文件写出之后。下面的截图和[事件摘录](docs/evidence/recovery.json)来自同一次运行。
+
+|发生了什么|如何核对|
+|---|---|
+|审批时服务中断|事件 41 和 49 的审批 ID、参数哈希、截止时间相同|
+|文件已写出，结果尚未登记|事件 54 首次派发，事件 61 用回执恢复结果。原调用只出现一次 `tool.start`|
+|文件能否交付|事件 98 记录验证通过。演示脚本还下载两份产物，重新计算 SHA-256|
+
+![运行详情中的两次中断、审批恢复及写入核对](docs/screenshots/recovery.png)
+
+离线演示用脚本提供模型响应和审批决定。进程终止、重启、容器执行、数据库事务和文件校验都在本机实际发生。范围限于已登记的本地写操作。详见[故障窗口与复现方法](docs/experiments/RECOVERY.md)。
 
 ## 第一次运行
 
@@ -13,6 +29,14 @@ npm ci
 docker compose --profile build build runner
 npm run build
 npm run doctor
+npm run demo:recovery -- --inspect
+```
+
+按终端提示打开本次运行的临时地址。点击“写入已核对”可以定位原始事件。按 Enter 后清理临时目录。自动检查可用 `npm run demo:recovery`，无需密钥。环境检查中的 DeepSeek 缺失仅影响在线模型。
+
+若要上传文件或使用内置任务，启动[常规工作台](docs/screenshots/workbench.png)。
+
+```powershell
 npm run dev
 ```
 

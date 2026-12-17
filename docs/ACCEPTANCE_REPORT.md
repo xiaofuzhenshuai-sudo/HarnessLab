@@ -1,5 +1,16 @@
 # HarnessLab 最终验收
 
+**2026-12-17 增量验收**　代码 `25b0e4d` 在本机通过 117 项 Vitest、25 项 pytest、2 项 Playwright 及 [12 个离线任务](evidence/offline-cases-20261217.json)。新增证据覆盖 A06、A10、A11、A12、A18。总体仍为 **17 项 PASS、3 项 BLOCKED**。A03、A14、A15 仍需真实 DeepSeek 验证。历史实验保留原日期和结果。
+
+|编号|补充核对|结果|
+|---|---|---|
+|A06|审批恢复保留参数、目标与期限。消费授权事务中断后有效决定可继续，过期决定无法派发。[测试](../tests/recovery/approval.test.ts)|PASS|
+|A10、A11|两次中断后仍能按原 run ID 和事件编号核对审批及文件，两个写操作各一次派发。[实测事件](evidence/recovery.json)|PASS|
+|A12|缺失或损坏回执后暂停恢复，错误目标无法从暂存区发布。[中断测试](../tests/recovery/crash.test.ts) · [回执测试](../tests/recovery/receipt.test.ts)|PASS|
+|A18|浏览器展示动作和目标。可从恢复记录跳转到实际写入结果。[浏览器测试](evidence/playwright-20261217.log) · [页面](screenshots/recovery.png)|PASS|
+
+## 原始验收记录
+
 2026-12-06，在 Windows x64、Docker Desktop Linux Engine 29.10.1 上执行。应用源码基线为 `ad86a36f3c6b5fa37bf39df494332973dacb201a`；实验、报告与交付标记在其后提交。使用 Node v26.13.1、npm 11.20.0、SQLite 3.54.1、Pi 1.8.0、MCP SDK 1.32.2、Vue 3 与 Vite 7.3.8。数值来自本次安装、应用运行、容器和测试进程。
 
 2026-12-11 补充验收。公开发布后，GitHub Actions 在 Ubuntu 上完成托管验证，A20 更新为 PASS。当前为 **17 项 PASS、3 项 BLOCKED**。A14、A15 同时考虑第 5 节中真实模型演示要求。未运行的收费实验见[实验报告](experiments/REPORT.md)。

@@ -1,0 +1,239 @@
+{
+  "caseId": "review-basic",
+  "runId": "20a77c39-016a-4ad2-9744-ecfdb36b27bc",
+  "provider": "offline",
+  "adapter": "pi",
+  "runnerImageId": "sha256:b18f8b21e47a90c9cf57e58637a5a12de9c58cf0979f3ab37d81efe039644c24",
+  "dependencyHash": "007e5a8539a89b346c86de82117ebef62084381e5e62003dd680b47bc0c33bbc",
+  "elapsedMs": 20598,
+  "status": "SUCCEEDED",
+  "validationPassed": true,
+  "interruptions": 2,
+  "restoredCount": 1,
+  "writes": 2,
+  "reconciled": 1,
+  "firstFileSha256BeforeResume": "20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6",
+  "artifacts": [
+    {
+      "name": "action_items.json",
+      "size": 1108,
+      "sha256": "20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6"
+    },
+    {
+      "name": "report.md",
+      "size": 350,
+      "sha256": "f3fe8c26b2c6cc97d3a4d81d328c8f8369f473bf34996882019c2367a27e88eb"
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 41,
+      "timestamp": "2026-12-17T13:38:39.090Z",
+      "type": "approval.created",
+      "payload": {
+        "id": "9b44e723-7065-4b57-b718-5a107ecfe6ae",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6",
+        "invocation": "c18ea89d-89ca-4437-bd59-067fe6a5a35c",
+        "expiresAt": 1797514839090,
+        "action": "merge_items",
+        "target": "action_items.json"
+      }
+    },
+    {
+      "seq": 43,
+      "timestamp": "2026-12-17T13:38:44.734Z",
+      "type": "run.state",
+      "payload": {
+        "status": "INTERRUPTED",
+        "errorCode": "LEASE_EXPIRED"
+      }
+    },
+    {
+      "seq": 44,
+      "timestamp": "2026-12-17T13:38:44.921Z",
+      "type": "run.state",
+      "payload": {
+        "status": "RECOVERING",
+        "errorCode": null
+      }
+    },
+    {
+      "seq": 49,
+      "timestamp": "2026-12-17T13:38:45.746Z",
+      "type": "approval.restored",
+      "payload": {
+        "id": "9b44e723-7065-4b57-b718-5a107ecfe6ae",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6",
+        "invocation": "c18ea89d-89ca-4437-bd59-067fe6a5a35c",
+        "expiresAt": 1797514839090,
+        "action": "merge_items",
+        "target": "action_items.json"
+      }
+    },
+    {
+      "seq": 51,
+      "timestamp": "2026-12-17T13:38:45.793Z",
+      "type": "approval.resolved",
+      "payload": {
+        "id": "9b44e723-7065-4b57-b718-5a107ecfe6ae",
+        "decision": "approve",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6"
+      }
+    },
+    {
+      "seq": 53,
+      "timestamp": "2026-12-17T13:38:45.853Z",
+      "type": "approval.consumed",
+      "payload": {
+        "id": "9b44e723-7065-4b57-b718-5a107ecfe6ae",
+        "invocation": "c18ea89d-89ca-4437-bd59-067fe6a5a35c",
+        "action": "merge_items",
+        "target": "action_items.json",
+        "callId": "offline-4",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44"
+      }
+    },
+    {
+      "seq": 54,
+      "timestamp": "2026-12-17T13:38:45.853Z",
+      "type": "tool.start",
+      "payload": {
+        "callId": "offline-4",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44",
+        "action": "merge_items",
+        "target": "action_items.json",
+        "serverId": "workspace"
+      }
+    },
+    {
+      "seq": 55,
+      "timestamp": "2026-12-17T13:38:52.766Z",
+      "type": "run.state",
+      "payload": {
+        "status": "INTERRUPTED",
+        "errorCode": "LEASE_EXPIRED"
+      }
+    },
+    {
+      "seq": 56,
+      "timestamp": "2026-12-17T13:38:53.039Z",
+      "type": "run.state",
+      "payload": {
+        "status": "RECOVERING",
+        "errorCode": null
+      }
+    },
+    {
+      "seq": 61,
+      "timestamp": "2026-12-17T13:38:53.764Z",
+      "type": "tool.end",
+      "payload": {
+        "callId": "offline-4",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "d8072eada8c5cb3e5a920f27737185ceae3d42d7c940dc496c376c254bb885e6",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44",
+        "durationMs": 4,
+        "result": {
+          "artifacts": [
+            {
+              "name": "action_items.json",
+              "size": 1108,
+              "sha256": "20f01abb9078b9267270e7b6dd2e97cc4cd492829e2acc1858efba9062f7ddf6"
+            }
+          ],
+          "reconciled": true
+        }
+      }
+    },
+    {
+      "seq": 71,
+      "timestamp": "2026-12-17T13:38:53.802Z",
+      "type": "approval.created",
+      "payload": {
+        "id": "0e5326dd-b3c1-4174-aa58-3995da71cab1",
+        "argsHash": "2a0225e257755162ca11ccd3893e2155e35b6873f0058f8afd0244fadb3cb284",
+        "invocation": "cd09a847-6e33-4678-9848-e71aae3c138d",
+        "expiresAt": 1797514853802,
+        "action": "write_review",
+        "target": "report.md"
+      }
+    },
+    {
+      "seq": 73,
+      "timestamp": "2026-12-17T13:38:53.925Z",
+      "type": "approval.resolved",
+      "payload": {
+        "id": "0e5326dd-b3c1-4174-aa58-3995da71cab1",
+        "decision": "approve",
+        "argsHash": "2a0225e257755162ca11ccd3893e2155e35b6873f0058f8afd0244fadb3cb284"
+      }
+    },
+    {
+      "seq": 75,
+      "timestamp": "2026-12-17T13:38:54.036Z",
+      "type": "approval.consumed",
+      "payload": {
+        "id": "0e5326dd-b3c1-4174-aa58-3995da71cab1",
+        "invocation": "cd09a847-6e33-4678-9848-e71aae3c138d",
+        "action": "write_review",
+        "target": "report.md",
+        "callId": "offline-5",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "2a0225e257755162ca11ccd3893e2155e35b6873f0058f8afd0244fadb3cb284",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44"
+      }
+    },
+    {
+      "seq": 76,
+      "timestamp": "2026-12-17T13:38:54.036Z",
+      "type": "tool.start",
+      "payload": {
+        "callId": "offline-5",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "2a0225e257755162ca11ccd3893e2155e35b6873f0058f8afd0244fadb3cb284",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44",
+        "action": "write_review",
+        "target": "report.md",
+        "serverId": "workspace"
+      }
+    },
+    {
+      "seq": 77,
+      "timestamp": "2026-12-17T13:38:55.084Z",
+      "type": "tool.end",
+      "payload": {
+        "callId": "offline-5",
+        "name": "mcp__workspace__run_report_action",
+        "argsHash": "2a0225e257755162ca11ccd3893e2155e35b6873f0058f8afd0244fadb3cb284",
+        "schemaHash": "e519c9026f7c8411268029683c1ddea89accf9e52f9e859d5c837d24be623c44",
+        "durationMs": 1288,
+        "result": {
+          "action": "write_review",
+          "artifacts": [
+            {
+              "name": "report.md",
+              "size": 350,
+              "sha256": "f3fe8c26b2c6cc97d3a4d81d328c8f8369f473bf34996882019c2367a27e88eb"
+            }
+          ],
+          "reused": false,
+          "mcpRequestId": 2,
+          "modelCallId": "offline-5"
+        }
+      }
+    },
+    {
+      "seq": 98,
+      "timestamp": "2026-12-17T13:38:56.217Z",
+      "type": "run.state",
+      "payload": {
+        "status": "SUCCEEDED",
+        "errorCode": null
+      }
+    }
+  ]
+}

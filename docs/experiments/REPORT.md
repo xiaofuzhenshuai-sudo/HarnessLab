@@ -1,5 +1,7 @@
 # HarnessLab 离线实验报告
 
+2026-12-17 增加[同一任务的两次崩溃演练](RECOVERY.md)，覆盖原审批恢复与文件发布后对账。该演练有独立记录，未合并到下方 E1–E6 的统计。
+
 八个 E1–E4 样本由实验中心提交，经真实 Pi agent-core、MCP stdio、Docker 业务脚本和独立验证器完成。E5 另外启动两组独立进程并真实中断。E6 为十个 canary、每个两种策略判定。真实 DeepSeek E1/E2/E3 与 E4/E5 均为 **BLOCKED**，执行时无 DEEPSEEK_API_KEY、无批量费用授权。
 
 ## 单变量对照
