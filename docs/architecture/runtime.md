@@ -62,7 +62,9 @@ stateDiagram-v2
 |中断时刻|恢复行为|
 |---|---|
 |模型生成 tool call 后、工具派发前|从 intent 历史恢复原 call ID，用已登记 invocation 继续|
-|本地安全写成功、账本 outcome 前|校验 receipt 的目标、哈希及阶段状态，复用结果|
+|等待用户审批时|恢复原审批和截止时间，重新进入 WAITING_APPROVAL，发出 approval.restored|
+|批准已保存、消费授权的事务尚未提交|SQLite 回滚未提交的消费与派发记录，恢复时重新核对决定与有效期|
+|本地安全写成功、账本 outcome 前|将回执与原操作的目标文件绑定，核对 effect、阶段、字节数及 SHA-256 后复用结果|
 |工具已完成、检查点已保存|从最后完整消息继续；原有输入和产物须符合快照|
 |已派发、缺乏可核对凭据|进入 NEEDS_RECONCILIATION，等待人工核对或放弃|
 |模型请求或只读 MCP 连接瞬断|受剩余预算与重试次数限制；MCP 重连校验同一 schema hash|

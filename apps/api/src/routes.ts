@@ -8,6 +8,7 @@ import {profile} from './config.ts';
 import {id,now,json,parse} from './db.ts';
 import {Fault,scrub,safeFile,sha} from '../../../packages/security/index.ts';
 import {Scheduler} from './worker.ts';
+import {writeTarget} from './writes.ts';
 import {openApiDocument} from './openapi.ts';
 const exec=promisify(execFile),P='/api/v1';
 const key=(r:FastifyRequest)=>(r.params as Record<string,string>).id;
@@ -59,7 +60,13 @@ export function routes(app:FastifyInstance,catalog:Catalog,worker:Scheduler){
    const t=setInterval(pump,200);res.on('close',()=>clearInterval(t));pump();
  });
  app.get(P+'/runs/:id/checkpoints',r=>{db.run(key(r));return db.all('SELECT id,seq,hash,kind,createdAt FROM checkpoints WHERE runId=? ORDER BY id',key(r))});
- app.get(P+'/runs/:id/approvals',r=>{db.run(key(r));return db.all('SELECT a.*,t.name,t.callId FROM approvals a JOIN tool_invocations t ON t.id=a.invocationId WHERE a.runId=? ORDER BY a.rowid',key(r))});
+ app.get(P+'/runs/:id/approvals',r=>{
+   db.run(key(r));
+   const rows=db.all(`SELECT a.*,t.name,t.callId FROM approvals a
+     JOIN tool_invocations t ON t.id=a.invocationId AND t.runId=a.runId AND t.argsHash=a.argsHash
+     WHERE a.runId=? ORDER BY a.rowid`,key(r));
+   return rows.map(a=>({...a,...(writeTarget(a.argsHash)??{action:null,target:null})}));
+ });
  app.post(P+'/approvals/:id/decision',r=>{
    const b=z.object({argsHash:z.string().regex(/^[a-f0-9]{64}$/),decision:z.enum(['approve','deny'])}).strict().parse(r.body);
    return db.tx(()=>{const a=db.one('SELECT * FROM approvals WHERE id=?',key(r));if(!a)throw new Fault('APPROVAL_NOT_FOUND',404);

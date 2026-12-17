@@ -21,7 +21,12 @@ export async function start(slot:{port:number,dir:string},extra:Record<string,st
    const r=await fetch(base+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
    if(!r.ok)throw Error(path+': '+r.status+' '+await r.text());return r.json()
  }
- const stop=async()=>{if(child.exitCode===null&&child.signalCode===null)child.kill();await exit}
+ const stop=async(signal:NodeJS.Signals='SIGTERM')=>{
+   if(child.exitCode===null&&child.signalCode===null)child.kill(signal)
+   // A browser inspecting the demo can keep a long-lived SSE connection open.
+   const force=setTimeout(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL')},5000)
+   try{await exit}finally{clearTimeout(force)}
+ }
  try{
    for(let i=0;i<120;i++){if(child.exitCode!==null)throw Error('API startup failed '+stderr);try{await call('/health');return {call,stop,exit,base}}catch{}await delay(250)}
    throw Error('API readiness timeout '+stderr)

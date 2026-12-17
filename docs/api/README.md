@@ -16,7 +16,15 @@
 |评测|GET /eval/cases、/eval/experiments、/eval/experiments/:id、/:id/export?format=csv|POST /eval/experiments 接受 caseIds / suite、profiles、repeat；POST /eval/experiments/:id/cancel|
 |健康|GET /health|只读环境状态|
 
-提交示例使用 PowerShell。
+### 写入审批与恢复
+
+`GET /runs/:id/approvals` 返回 `action` 和 `target`，服务端按登记的动作和参数哈希推导这两个字段。无法匹配时两者为 null。客户端只能在运行处于 `WAITING_APPROVAL` 且记录仍为 `pending` 时提交决定。过期时间 `expiresAt` 为 Unix 毫秒时间戳。恢复不会续期。
+
+`approval.created` 为首次申请，`approval.restored` 指向同一审批。收到 `approval.resolved` 表示决定已登记。只有批准仍有效时，`approval.consumed` 才会与 `tool.start` 同事务写入。若 `tool.end` 中 `result.reconciled` 为 true，该次结果来自已核对的回执。核对不通过时，恢复接口返回 409 与 `EFFECT_UNKNOWN`，运行进入 `NEEDS_RECONCILIATION`。
+
+### 提交示例
+
+以下命令使用 PowerShell。
 
 ```powershell
 $base = 'http://127.0.0.1:4317/api/v1'

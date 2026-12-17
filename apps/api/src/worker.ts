@@ -8,7 +8,8 @@ import {connectWorkspace} from '../../../packages/mcp-gateway/index.ts';
 import {SkillSession} from '../../../packages/skills/index.ts';
 import {runRuntime} from '../../../packages/runtime/index.ts';
 import type {Message, RuntimeUsage} from '../../../packages/runtime/types.ts';
-import {reconcileEffect,validateRun,resolveRunnerImage,cleanupRunContainers} from '../../../packages/runner/index.ts';
+import {validateRun,resolveRunnerImage,cleanupRunContainers} from '../../../packages/runner/index.ts';
+import {reconcileWrite} from './writes.ts';
 import {Gateway} from './gateway.ts';
 import {offlineSteps} from './offline.ts';
 
@@ -49,7 +50,7 @@ export class Scheduler{
     const pending=db.all("SELECT * FROM tool_invocations WHERE runId=? AND status='started' AND name='mcp__workspace__run_report_action'",key);
     const verified=new Set<string>();
     for(const p of pending){
-      const receipt=await reconcileEffect(dir,p.effect);
+      const receipt=await reconcileWrite(dir,p);
       if(!receipt){db.tx(()=>transition(db,key,'NEEDS_RECONCILIATION','EFFECT_UNKNOWN',recoveryOwner));throw new Fault('EFFECT_UNKNOWN',409)}
       for(const item of receipt)verified.add(item.name);
     }

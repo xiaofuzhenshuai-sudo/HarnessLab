@@ -135,20 +135,23 @@ async function slots(dir:string,effectId:string) {
 }
 
 /** A staged receipt predates atomic publish. Only reconcile a file with the exact recorded bytes. */
-export async function reconcileEffect(dir:string,effectId:string):Promise<Artifact[]|null> {
+export async function reconcileEffect(dir:string,effectId:string,expectedName?:string):Promise<Artifact[]|null> {
   const slot=await slots(dir,effectId);
   const raw=await maybeRead(slot.receipt);
   if(!raw)return null;
-  const r:Receipt=JSON.parse(raw.toString());
-  const a=r.artifact;
-  if(r.effect!==effectId || !Object.values(outputs).includes(a.name) || !/^[0-9a-f]{64}$/.test(a.sha256))throw Error("INVALID_RECEIPT");
+  let r:Receipt;
+  try { r=JSON.parse(raw.toString()); } catch { return null; }
+  const a=r?.artifact;
+  if(!a || r.effect!==effectId || !['staged','committed'].includes(r.state)
+    || !Object.values(outputs).includes(a.name) || (expectedName && a.name!==expectedName)
+    || !Number.isSafeInteger(a.size) || a.size<=0 || typeof a.sha256!=='string' || !/^[0-9a-f]{64}$/.test(a.sha256))return null;
   const dest=path.join(await directory(path.join(dir,"artifacts")),a.name);
   const actual=await maybeRead(dest);
-  if(!actual || hash(actual)!==a.sha256) {
+  if(!actual || actual.length!==a.size || hash(actual)!==a.sha256) {
     if(r.state!=="staged")return null;
     const source=path.join(await directory(slot.stage),a.name);
     const staged=await maybeRead(source);
-    if(!staged || hash(staged)!==a.sha256)return null;
+    if(!staged || staged.length!==a.size || hash(staged)!==a.sha256)return null;
     await rename(source,dest);
   }
   if(r.state!=="committed")await writeReceipt(slot.receipt,{...r,state:"committed"});
@@ -159,7 +162,7 @@ export async function performAction(dir:string,action:string,effectId:string,sig
   const [name]=actionOutputs(action);
   const slot=await slots(dir,effectId);
   if(await maybeRead(slot.receipt)) {
-    const artifacts=await reconcileEffect(dir,effectId).catch(()=>null);
+    const artifacts=await reconcileEffect(dir,effectId,name).catch(()=>null);
     if(!artifacts || artifacts[0].name!==name)throw Error("EFFECT_UNKNOWN");
     return {action,artifacts,reused:true};
   }
@@ -175,7 +178,7 @@ export async function performAction(dir:string,action:string,effectId:string,sig
   const artifact={name,size:found[0].size,sha256:found[0].sha256};
   try {
     await writeReceipt(slot.receipt,{state:"staged",effect:effectId,artifact});
-    const artifacts=await reconcileEffect(dir,effectId);
+    const artifacts=await reconcileEffect(dir,effectId,name);
     if(!artifacts)throw Error("EFFECT_UNKNOWN");
     return {action,artifacts,reused:false};
   } catch {throw Error("EFFECT_UNKNOWN");}

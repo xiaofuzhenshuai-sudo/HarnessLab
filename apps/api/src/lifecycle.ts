@@ -13,6 +13,9 @@ export function transition(store:Store,key:string,status:string,error:string|nul
   if(!allowed[r.status]?.includes(status))throw new Fault('UNSAFE_TRANSITION',409);
   const held=active.includes(status),ended=['SUCCEEDED','FAILED','CANCELLED','BUDGET_EXCEEDED'].includes(status)?now():null;
   if(!store.set('UPDATE runs SET status=?,revision=revision+1,errorCode=?,endedAt=?,owner=?,lease=? WHERE id=? AND revision=?',status,error,ended,held?r.owner:null,held?r.lease:null,key,r.revision).changes)throw new Fault('STATE_CONFLICT',409);
+  if (ended) {
+    store.set("UPDATE approvals SET state='cancelled',decidedAt=coalesce(decidedAt,?) WHERE runId=? AND state IN ('pending','approve')", ended, key);
+  }
   store.event(key,'run.state',{status,errorCode:error});
 }
 export function faultPoint(point:string){
